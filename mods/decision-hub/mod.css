@@ -1,0 +1,7 @@
+h2 { margin: var(--s4) 0 var(--s2); }
+h2:first-child { margin-top: 0; }
+.item { padding: var(--s3) var(--s4); margin-bottom: var(--s2); border-radius: var(--r-md); background: var(--surface-2); }
+.title { font-weight: 600; }
+.words { margin-top: var(--s1); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 200px; overflow: auto; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
+.project { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s1) 0; }

@@ -1,0 +1,9 @@
+{
+  "name": "Decision Hub",
+  "about": "Everything that waits for you, from every agent, in one pane you can answer from.",
+  "version": "0.1.0",
+  "by": "Lillignode",
+  "reads": ["agents", "cards", "plan"],
+  "asks": ["open", "answer"],
+  "layout": { "row": ["pane", "agent"], "shares": [0.4, 0.6] }
+}
