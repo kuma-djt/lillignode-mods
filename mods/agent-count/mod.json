@@ -1,0 +1,7 @@
+{
+  "name": "Agent count",
+  "about": "How many of your agents are working, done or need you. A small one to learn from.",
+  "version": "0.1.0",
+  "by": "Lillignode",
+  "reads": ["agents"]
+}

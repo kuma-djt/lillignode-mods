@@ -1,0 +1,6 @@
+{
+  "mods": [
+    { "id": "decision-hub", "name": "Decision Hub", "about": "Everything that waits for you, from every agent, in one pane you can answer from.", "version": "0.1.0", "files": ["mod.json", "mod.js", "mod.css"] },
+    { "id": "agent-count", "name": "Agent count", "about": "How many of your agents are working, done or need you. A small one to learn from.", "version": "0.1.0", "files": ["mod.json", "mod.js"] }
+  ]
+}
