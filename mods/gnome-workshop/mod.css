@@ -1,0 +1,25 @@
+#mod { display: grid; gap: var(--s4); }
+.room { border-radius: var(--r-lg); background: var(--deep); overflow: hidden; padding-bottom: var(--s2); }
+.room h2 { padding: var(--s3) var(--s4) 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.floor { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); align-items: end; }
+
+/* What stands on the floor: a drawing on the boards, and its two lines under them. */
+.gnome, .cottage { min-width: 0; padding: var(--s3) 0 var(--s2); }
+.cottage { grid-column: span 2; }
+.stand { display: grid; justify-content: center; border-bottom: 4px solid #5B4030; }
+.stand canvas { grid-area: 1 / 1; display: block; image-rendering: pixelated; width: 96px; height: 104px; }
+.cottage canvas { width: 156px; height: 129px; }
+b, .floor span { display: block; padding: 0 var(--s2); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+b { padding-top: var(--s2); font-weight: 600; }
+.floor span { font-size: var(--t-sm); line-height: var(--lh-sm); }
+
+.gnome { height: auto; border-radius: 0; box-shadow: none; font-weight: 400; }
+.gnome.off canvas { opacity: .45; }
+
+/* The hammer is up in one picture and down in the other. */
+.gnome.work canvas { animation: strike .7s steps(1) infinite; }
+.gnome.work canvas + canvas { animation-delay: -.35s; }
+@keyframes strike { 50% { opacity: 0; } }
+.gnome.need canvas { animation: hop 1.6s steps(1) infinite; }
+@keyframes hop { 0%, 20% { transform: translateY(-4px); } 10%, 30% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .gnome.work canvas + canvas { opacity: 0; } }

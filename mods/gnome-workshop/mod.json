@@ -1,0 +1,8 @@
+{
+  "name": "Gnome workshop",
+  "about": "Your agents as gnomes. Each project builds a cottage, one finished step at a time.",
+  "version": "0.1.0",
+  "by": "Lillignode",
+  "reads": ["agents", "cards", "plan"],
+  "asks": ["open"]
+}
