@@ -1,0 +1,8 @@
+{
+  "name": "Quick asks",
+  "about": "What you ask agents again and again, one press each. You read it and send it.",
+  "version": "0.1.0",
+  "by": "Lillignode",
+  "reads": ["agents"],
+  "asks": ["draft"]
+}
