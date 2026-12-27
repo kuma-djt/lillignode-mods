@@ -4,7 +4,7 @@ A mod changes the page of [Lillignode](https://github.com/kuma-djt/lillignode): 
 
 | Mod | What it does |
 |---|---|
-| `gnome-workshop` | Your agents as gnomes, and a cottage for each project that rises as steps are finished |
+| `gnome-workshop` | Your agents as gnomes in one workshop seen from above: the lead at the top, a cubicle for each agent, helpers beside them, and the plan on a blackboard |
 | `run-map` | Who works for whom, what each one is on, and what is still to come |
 | `decision-hub` | Everything that waits for you, from every agent, in one pane you can answer from |
 | `quick-asks` | What you ask agents again and again, one press each. Change the list to your own |
