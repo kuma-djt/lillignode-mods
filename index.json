@@ -1,6 +1,7 @@
 {
   "mods": [
     { "id": "gnome-workshop", "name": "Gnome workshop", "about": "Your agents as gnomes. Each project builds a cottage, one finished step at a time.", "version": "0.1.0", "files": ["mod.json", "mod.js", "mod.css"] },
+    { "id": "run-map", "name": "Run map", "about": "Who works for whom, what each one is on, and what is still to come, drawn as one map.", "version": "0.1.0", "files": ["mod.json", "mod.js", "mod.css"] },
     { "id": "decision-hub", "name": "Decision Hub", "about": "Everything that waits for you, from every agent, in one pane you can answer from.", "version": "0.1.0", "files": ["mod.json", "mod.js", "mod.css"] },
     { "id": "agent-count", "name": "Agent count", "about": "How many of your agents are working, done or need you. A small one to learn from.", "version": "0.1.0", "files": ["mod.json", "mod.js"] }
   ]
