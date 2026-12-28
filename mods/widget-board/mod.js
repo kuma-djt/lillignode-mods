@@ -39,6 +39,7 @@ const SHAPES = {
 let state = { agents: [], feeds: null, kept: null }, section = "All", making = false, bringing = false, menu = null, held = false, waits = false, drawn = "";
 let mine = null; // what was set out here and is not back from Lillignode yet: {folder, n, value, sent}
 const unsent = new Map(); // why a message was not sent, by the widget it was for
+const sending = new Map(), ASKED_AFTER = 1500; // since when a message is on its way; one that takes this long waits for the person
 const root = document.getElementById("mod");
 const bar = el("div", { id: "bar" }), said = el("p", { id: "said", role: "status", hidden: true }), maker = el("div", { id: "maker", hidden: true }), shelf = el("div", { id: "shelf", hidden: true }), board = el("div", { id: "board" });
 root.append(bar, said, maker, shelf, board);
@@ -76,8 +77,13 @@ const HELPER = "Ask for widgets for the Widget board. Make each one as its guide
 // Sends the message for one widget. Its place on the board is there already, and says how it goes.
 async function ask(w, agent, words) {
   unsent.delete(w.id);
-  const went = await send(agent.key, words);
+  sending.set(w.id, Date.now());
+  setTimeout(draw, ASKED_AFTER + 100);
+  const went = await send(agent.key, words), took = Date.now() - sending.get(w.id);
+  sending.delete(w.id);
   if (went.outcome !== "sent") unsent.set(w.id, went.words);
+  // The page may have asked the person first. The agent has had it only since then.
+  else if (took > ASKED_AFTER) await change(w.id, { asked: Date.now() });
   draw();
 }
 const again = async (w, f) => {
@@ -90,6 +96,7 @@ const again = async (w, f) => {
 
 // How the last message for a widget went, while its numbers are not here yet: {words, busy, stuck, agent}, or null.
 function going(w, f, folder) {
+  if (sending.has(w.id)) return { words: Date.now() - sending.get(w.id) > ASKED_AFTER ? "Not sent yet. Answer the question above first." : "Sending it.", busy: true };
   if (unsent.has(w.id)) return { words: "Not sent. " + unsent.get(w.id), stuck: true };
   const ago = Date.now() - w.asked;
   if (!w.asked || (f && f.data && ((known(f.at) && f.at >= w.asked - 60e3) || ago > 10 * 60e3))) return null;
@@ -274,7 +281,7 @@ function draw() {
   const at = document.activeElement?.dataset?.id, back = () => { if (at) [...root.querySelectorAll("[data-id]")].find((x) => x.dataset.id === at)?.focus(); };
   if (state.kept_problem) { bar.hidden = maker.hidden = shelf.hidden = true; board.replaceChildren(el("p", {}, state.kept_problem)); return; }
   if (!state.feeds || !state.kept) { board.replaceChildren(el("p", { className: "quiet" }, "Reading your widgets.")); return; }
-  const folder = here(), list = folder ? widgetsIn(folder) : [], look = JSON.stringify([folder, state.part, list, state.feeds, section, making, bringing, menu, cols(), state.agents.map((a) => [a.key, a.name, a.in, a.state]), [...unsent], Math.floor(Date.now() / 60e3), state.part ? state.kept : 0, list.map((w) => going(w, state.feeds[w.id], folder)?.words)]);
+  const folder = here(), list = folder ? widgetsIn(folder) : [], look = JSON.stringify([folder, state.part, list, state.feeds, section, making, bringing, menu, cols(), state.agents.map((a) => [a.key, a.name, a.in, a.state]), [...unsent], [...sending].map(([id, at]) => [id, Date.now() - at > ASKED_AFTER]), Math.floor(Date.now() / 60e3), state.part ? state.kept : 0, list.map((w) => going(w, state.feeds[w.id], folder)?.words)]);
   if (look === drawn) return;
   drawn = look;
   if (state.part) { alone(); return; }
