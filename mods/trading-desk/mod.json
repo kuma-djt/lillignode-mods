@@ -95,7 +95,7 @@
           "words": "Close your agent and start it again. It finds a new connection only when it starts."
         },
         {
-          "words": "Ask your agent to show the account. The desk fills in when it saves the first numbers.",
+          "words": "Ask your agent to show the account. The desk shows it once Settings says Real money and the first numbers are saved.",
           "ask": "Show my real Alpaca account on my Trading desk, a mod for Lillignode. First read {mods}/trading-desk/guide.md, which has the form of a feed. Read the account with the alpaca-real tools you have, and only read: place no order. Never ask me to paste a password or a key into this chat. Save the numbers once now, as a feed whose name starts with trading-, in {feeds}. If a tool or the sign-in does not work, tell me what is missing."
         }
       ]
@@ -124,7 +124,7 @@
           "words": "Sign in on Robinhood's own page, which opens in your browser. In Claude Code, type /mcp in its pane and choose robinhood-trading. For Codex, run codex mcp login robinhood-trading in the terminal."
         },
         {
-          "words": "Ask your agent to show the account. The desk fills in when it saves the first numbers.",
+          "words": "Ask your agent to show the account. The desk shows it once Settings says Real money and the first numbers are saved.",
           "ask": "Show my Robinhood account on my Trading desk, a mod for Lillignode. First read {mods}/trading-desk/guide.md, which has the form of a feed. Read the account with the robinhood-trading tools you have, and only read: place no order. Never ask me to paste a password or a key into this chat. Save the numbers once now, as a feed whose name starts with trading-, in {feeds}. If a tool or the sign-in does not work, tell me what is missing."
         }
       ]

@@ -305,7 +305,7 @@ setInterval(draw, 5e3);
 on((now) => {
   const was = here();
   state = now;
-  if (was !== here()) { section = "All"; making = bringing = false; menu = null; mine = null; tell(""); told.textContent = ""; }
+  if (was !== here()) { section = "All"; place.value = ""; making = bringing = false; menu = null; mine = null; tell(""); told.textContent = ""; }
   settle();
   draw();
 });
