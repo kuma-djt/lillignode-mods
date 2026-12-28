@@ -1,0 +1,15 @@
+{
+  "name": "Trading desk",
+  "about": "Your accounts, prices and orders in one pane. An order is written for your agent, and you send it.",
+  "version": "0.1.0",
+  "by": "Lillignode",
+  "reads": ["agents"],
+  "feeds": ["trading-*"],
+  "asks": ["open", "draft"],
+  "settings": [
+    { "id": "money", "name": "Money", "options": [
+      { "id": "practice", "name": "Practice money", "note": "Shows practice accounts alone. An order you write is for pretend money." },
+      { "id": "real", "name": "Real money", "note": "Shows your real accounts. An order you write and send can spend real money, and you can lose it. Read the guide first." }
+    ] }
+  ]
+}

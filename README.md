@@ -8,6 +8,8 @@ A mod changes the page of [Lillignode](https://github.com/kuma-djt/lillignode): 
 | `run-map` | Who works for whom, what each one is on, and what is still to come |
 | `decision-hub` | Everything that waits for you, from every agent, in one pane you can answer from |
 | `quick-asks` | What you ask agents again and again, one press each. Change the list to your own |
+| `trading-desk` | Your brokerage accounts, prices and orders in one pane, on practice money until you change it. It cannot place an order: it writes one for your agent, and you send it. Read its guide first |
+| `widget-board` | Your own widgets, in sections, kept up to date by the connectors your agents have |
 | `blueprint` | A look and a layout with no code: only values to change |
 | `agent-count` | How many of your agents are working, done or need you. A small one to learn from |
 
@@ -20,7 +22,7 @@ lillignode mod list
 lillignode mod get gnome-workshop
 ```
 
-It arrives turned off. Before you turn it on, the page says what it will be able to do. A mod runs in a closed box: it cannot reach the network, your files or your sign-ins.
+It arrives turned off. Before you turn it on, the page says what it will be able to do. Some have settings and a guide, under **Your mods** in Settings. A mod runs in a closed box: it cannot reach the network, your files or your sign-ins.
 
 ## Make one
 

@@ -1,0 +1,9 @@
+{
+  "name": "Widget board",
+  "about": "Your own widgets, in sections, kept up to date by the connectors your agents have.",
+  "version": "0.1.0",
+  "by": "Lillignode",
+  "reads": ["agents"],
+  "feeds": ["widget-*"],
+  "asks": ["draft"]
+}
