@@ -1,0 +1,46 @@
+#mod { position: relative; min-height: 100%; padding: var(--s2); }
+[hidden] { display: none !important; }
+nav { display: flex; flex-wrap: wrap; gap: var(--s1); padding-bottom: var(--s2); }
+nav button { box-shadow: none; color: var(--muted); }
+nav [aria-pressed="true"] { background: var(--sel); color: var(--text); }
+nav i { font-style: normal; font-size: var(--t-sm); margin-left: var(--s2); }
+nav i:empty { display: none; }
+
+.stage { position: relative; margin: 0 auto; border-radius: var(--r-md); }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+
+.stage[inert] { opacity: .4; }
+
+/* What can be pressed lies over the drawing. */
+.people button, .board { position: absolute; padding: 0; box-shadow: none; border-radius: var(--r-sm); font-size: var(--t-sm); line-height: 16px; }
+.people button:hover, .board:hover { background: rgba(236, 236, 238, .09); box-shadow: inset 0 0 0 2px rgba(236, 236, 238, .5); }
+.people button { display: flex; flex-wrap: wrap; align-content: flex-end; justify-content: center; gap: 0 5px; overflow: hidden; text-shadow: 0 1px 2px #000, 0 0 3px #000; }
+.people b, .people span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400; }
+.people b { font-weight: 600; }
+.people .quiet { color: rgba(236, 236, 238, .78); }
+.people .small { overflow: visible; }
+.people .small b { font-size: 11px; line-height: 12px; }
+.people .small span { display: none; }
+.board { display: block; color: #ECECEE; text-align: center; }
+.board b { position: absolute; inset: 5% 8% auto; font-size: var(--t-sm); overflow: hidden; white-space: nowrap; }
+
+.readout { position: absolute; z-index: 2; display: grid; gap: 2px; width: max-content; max-width: min(260px, 90%); padding: var(--s3); border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--depth-2); pointer-events: none; overflow-wrap: anywhere; }
+.readout.low { position: fixed; left: 8px; right: 8px; bottom: 8px; width: auto; max-width: none; }
+.readout p { margin-top: var(--s1); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.readout button { pointer-events: auto; margin-top: var(--s2); height: 40px; }
+
+/* The blackboard, close up. */
+.plan { position: absolute; inset: var(--s2) var(--s2) auto; z-index: 3; display: flex; flex-direction: column; gap: var(--s3); padding: var(--s4); border: 6px solid #7A5236; border-radius: var(--r-md); background: #1E2B28; color: #ECECEE; box-shadow: var(--depth-3); max-height: calc(100vh - 16px); outline: none; }
+.plan header { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s3); }
+.plan h2 { font-size: var(--t-lg); }
+.plan header button { margin-left: auto; }
+.plan ol { list-style: none; padding: 0; overflow: auto; }
+.plan li { display: grid; grid-template-columns: 14px 1fr auto 72px; gap: var(--s1) var(--s3); align-items: center; min-height: 40px; padding: var(--s1) 0; border-top: 1px dashed rgba(236, 236, 238, .18); }
+.plan li i { width: 12px; height: 12px; border: 2px solid currentColor; }
+.plan li.done i { background: currentColor; }
+.plan li.done, .plan li.dropped { color: rgba(236, 236, 238, .66); }
+.plan li.dropped > span { text-decoration: line-through; }
+.plan li.need i { color: var(--orange); }
+.plan li.work i { color: var(--teal); }
+.plan small { font-size: var(--t-sm); text-align: right; }
+@media (max-width: 480px) { .plan li { grid-template-columns: 14px 1fr auto; } .plan small { grid-column: 2; text-align: left; } }

@@ -1,0 +1,8 @@
+{
+  "name": "Run map",
+  "about": "Who works for whom, what each one is on, and what is still to come, drawn as one map.",
+  "version": "0.1.0",
+  "by": "Lillignode",
+  "reads": ["agents", "cards", "plan"],
+  "asks": ["open"]
+}

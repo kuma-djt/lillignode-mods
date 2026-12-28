@@ -5,3 +5,4 @@ h2:first-child { margin-top: 0; }
 .words { margin-top: var(--s1); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 200px; overflow: auto; }
 .acts { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
 .project { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s1) 0; }
+.project span + span { flex: none; }

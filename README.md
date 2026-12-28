@@ -4,7 +4,11 @@ A mod changes the page of [Lillignode](https://github.com/kuma-djt/lillignode): 
 
 | Mod | What it does |
 |---|---|
+| `gnome-workshop` | Your agents as gnomes in one workshop seen from above: the lead at the top, a cubicle for each agent, helpers beside them, and the plan on a blackboard |
+| `run-map` | Who works for whom, what each one is on, and what is still to come |
 | `decision-hub` | Everything that waits for you, from every agent, in one pane you can answer from |
+| `quick-asks` | What you ask agents again and again, one press each. Change the list to your own |
+| `blueprint` | A look and a layout with no code: only values to change |
 | `agent-count` | How many of your agents are working, done or need you. A small one to learn from |
 
 ## Get one
@@ -13,7 +17,7 @@ On the page, open **Mods** and press **Look for mods**. Or in a terminal:
 
 ```
 lillignode mod list
-lillignode mod get decision-hub
+lillignode mod get gnome-workshop
 ```
 
 It arrives turned off. Before you turn it on, the page says what it will be able to do. A mod runs in a closed box: it cannot reach the network, your files or your sign-ins.

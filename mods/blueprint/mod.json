@@ -1,0 +1,17 @@
+{
+  "name": "Blueprint",
+  "about": "A drawing-board blue, square corners, and the plan beside your agent. No code, only values to change.",
+  "version": "0.1.0",
+  "by": "Lillignode",
+  "look": {
+    "--ground": "#0F1C33",
+    "--deep": "#0A1426",
+    "--text": "#E6EEFA",
+    "--copper": "#9CC2F2",
+    "--r-sm": "0px",
+    "--r-md": "2px",
+    "--r-lg": "2px",
+    "--ui": "\"Cascadia Mono\", \"Cascadia Code\", Consolas, Menlo, monospace"
+  },
+  "layout": { "row": ["agent", "plan"], "shares": [0.66, 0.34] }
+}

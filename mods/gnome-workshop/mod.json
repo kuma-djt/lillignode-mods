@@ -1,0 +1,9 @@
+{
+  "name": "Gnome workshop",
+  "about": "Your agents as gnomes in a workshop seen from above. Press one to open its pane beside it, or the blackboard to read the plan.",
+  "version": "0.2.0",
+  "by": "Lillignode",
+  "reads": ["agents", "cards", "plan"],
+  "asks": ["open"],
+  "layout": { "row": ["pane", "agent"], "shares": [0.66, 0.34], "agents": "side" }
+}

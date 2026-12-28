@@ -1,6 +1,10 @@
 {
   "mods": [
+    { "id": "gnome-workshop", "name": "Gnome workshop", "about": "Your agents as gnomes in a workshop seen from above. Press one to open its pane beside it, or the blackboard to read the plan.", "version": "0.2.0", "files": ["mod.json", "mod.js", "mod.css"] },
+    { "id": "run-map", "name": "Run map", "about": "Who works for whom, what each one is on, and what is still to come, drawn as one map.", "version": "0.1.0", "files": ["mod.json", "mod.js", "mod.css"] },
     { "id": "decision-hub", "name": "Decision Hub", "about": "Everything that waits for you, from every agent, in one pane you can answer from.", "version": "0.1.0", "files": ["mod.json", "mod.js", "mod.css"] },
+    { "id": "quick-asks", "name": "Quick asks", "about": "What you ask agents again and again, one press each. You read it and send it.", "version": "0.1.0", "files": ["mod.json", "mod.js", "mod.css"] },
+    { "id": "blueprint", "name": "Blueprint", "about": "A drawing-board blue, square corners, and the plan beside your agent. No code, only values to change.", "version": "0.1.0", "files": ["mod.json"] },
     { "id": "agent-count", "name": "Agent count", "about": "How many of your agents are working, done or need you. A small one to learn from.", "version": "0.1.0", "files": ["mod.json", "mod.js"] }
   ]
 }
