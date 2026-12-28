@@ -1,7 +1,7 @@
 // A trading desk. Everything on it comes from feeds named trading-*, one for each account.
 // It cannot place an order: the ticket writes words into your agent's message box, and you send them.
 // It shows practice accounts alone until Settings says real money. guide.md has the form of a feed.
-const { on, el, open, draft } = lillignode;
+const { on, el, open, draft, connect } = lillignode;
 const OLD = 15 * 60e3; // A price older than this is called old.
 const money = (n, digits = 2) => (n < 0 ? "-" : "") + "$" + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
 const known = (n) => typeof n === "number" && Number.isFinite(n);
@@ -153,12 +153,11 @@ function drawTicket() {
 }
 function drawEmpty() {
   if (!feeds) return put(empty, el("p", { className: "quiet" }, "Reading your accounts."));
-  const first = agents.find((a) => a.lead) || agents[0], kind = real ? "real" : "practice";
+  const kind = real ? "real" : "practice";
   put(empty, el("h2", {}, `No ${kind} account is connected yet`),
     others > 0 && el("p", {}, real ? "This desk is set to real money, so your practice accounts are not shown. " : "This desk is set to practice money, so your real accounts are not shown. ", "You can change that in Settings."),
-    el("p", {}, "Your agent signs in to the broker. This desk only shows what the agent saves for it, and never sees a password or a key."),
-    el("ol", {}, el("li", {}, "Read the guide in Settings. It says what to be careful of."), el("li", {}, `Ask an agent to connect a ${kind} account and keep this desk up to date.`), el("li", {}, "The desk fills in as soon as the first numbers arrive.")),
-    first ? press("setup", { className: "main", onclick: () => draft(first.key, `Help me connect a ${kind} trading account to my Trading desk, a mod for Lillignode. First read ${folder.replace(/feeds$/, "mods/trading-desk/guide.md")}, which says how. Tell me each step before you do it, and never ask me to paste a password or a key into this chat. Connect it so that it can only read. Then keep a feed whose name starts with trading- up to date in ${folder}.`) }, "Ask " + first.name + " to set it up") : el("p", { className: "quiet" }, "Start an agent first."));
+    el("p", {}, (real ? "Sign in at Robinhood, or enter your key from Alpaca. " : "Get a free key at Alpaca, and enter it. ") + "The button shows where, step by step. Your agent then reads the account and fills in this desk, which never sees a password or a key."),
+    press("setup", { className: "main", onclick: connect }, `Connect a ${kind} account`));
 }
 function draw() {
   if (held) { late = true; return; }

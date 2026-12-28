@@ -68,6 +68,7 @@ button:disabled { opacity: .45; cursor: default; }
 #watch li { display: grid; grid-template-columns: 1fr auto 76px; gap: var(--s3); align-items: center; padding: var(--s1) 0; border-top: 1px solid var(--line); }
 #watch .move { text-align: right; }
 #empty { max-width: 56ch; padding: var(--s5) 0; }
+#empty p + button { margin-top: var(--s4); }
 #empty h2 { font-size: var(--t-xl); line-height: var(--lh-xl); color: var(--text); }
 #empty ol { padding-left: 20px; margin: var(--s3) 0 var(--s4); display: grid; gap: var(--s1); }
 @container (min-width: 760px) { #desk { grid-template-columns: minmax(0, 1fr) 290px; } #plot { height: 230px; } }

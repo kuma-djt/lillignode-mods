@@ -3,13 +3,131 @@
   "about": "Your accounts, prices and orders in one pane. An order is written for your agent, and you send it.",
   "version": "0.1.0",
   "by": "Lillignode",
-  "reads": ["agents"],
-  "feeds": ["trading-*"],
-  "asks": ["open", "draft"],
+  "reads": [
+    "agents"
+  ],
+  "feeds": [
+    "trading-*"
+  ],
+  "asks": [
+    "open",
+    "draft"
+  ],
   "settings": [
-    { "id": "money", "name": "Money", "options": [
-      { "id": "practice", "name": "Practice money", "note": "Shows practice accounts alone. An order you write is for pretend money." },
-      { "id": "real", "name": "Real money", "note": "Shows your real accounts. An order you write and send can spend real money, and you can lose it. Read the guide first." }
-    ] }
+    {
+      "id": "money",
+      "name": "Money",
+      "options": [
+        {
+          "id": "practice",
+          "name": "Practice money",
+          "note": "Shows practice accounts alone. An order you write is for pretend money."
+        },
+        {
+          "id": "real",
+          "name": "Real money",
+          "note": "Shows your real accounts. An order you write and send can spend real money, and you can lose it. Read the guide first."
+        }
+      ]
+    }
+  ],
+  "connect": [
+    {
+      "id": "alpaca",
+      "name": "Alpaca, practice money",
+      "note": "Free, with pretend money. The best place to start. You enter a key.",
+      "server": "alpaca",
+      "steps": [
+        {
+          "words": "Sign in at Alpaca, or open an account there. Find API Keys on the paper trading page, and make an API key. Keep the page open: it shows the secret once.",
+          "link": "https://app.alpaca.markets/paper/dashboard/overview"
+        },
+        {
+          "words": "Alpaca's tool runs with a free program called uv. Install it, if you do not have it yet.",
+          "link": "https://docs.astral.sh/uv/getting-started/installation/"
+        },
+        {
+          "words": "Open a terminal on the computer Lillignode runs on, and run this line. It asks for your key and your secret. Paste each there and press Enter. They go into your agent's own settings on this computer.",
+          "line": {
+            "Claude Code": "printf 'Key: '; read -rs K; printf '\\nSecret: '; read -rs S; echo; claude mcp add alpaca --scope user --transport stdio uvx alpaca-mcp-server --env ALPACA_PAPER_TRADE=true --env ALPACA_API_KEY=\"$K\" --env ALPACA_SECRET_KEY=\"$S\"",
+            "Codex": "printf 'Key: '; read -rs K; printf '\\nSecret: '; read -rs S; echo; codex mcp add alpaca --env ALPACA_PAPER_TRADE=true --env ALPACA_API_KEY=\"$K\" --env ALPACA_SECRET_KEY=\"$S\" uvx alpaca-mcp-server"
+          },
+          "line_windows": {
+            "Claude Code": "$k = Read-Host 'Key'; $s = Read-Host 'Secret'; claude mcp add alpaca --scope user --transport stdio uvx alpaca-mcp-server --env ALPACA_PAPER_TRADE=true --env \"ALPACA_API_KEY=$k\" --env \"ALPACA_SECRET_KEY=$s\"",
+            "Codex": "$k = Read-Host 'Key'; $s = Read-Host 'Secret'; codex mcp add alpaca --env ALPACA_PAPER_TRADE=true --env \"ALPACA_API_KEY=$k\" --env \"ALPACA_SECRET_KEY=$s\" uvx alpaca-mcp-server"
+          }
+        },
+        {
+          "words": "Close your agent and start it again. It finds a new connection only when it starts."
+        },
+        {
+          "words": "Ask your agent to show the account. The desk fills in when it saves the first numbers.",
+          "ask": "Show my Alpaca practice account on my Trading desk, a mod for Lillignode. First read {mods}/trading-desk/guide.md, which has the form of a feed. Read the account with the alpaca tools you have, and only read: place no order. Never ask me to paste a password or a key into this chat. Save the numbers once now, as a feed whose name starts with trading-, in {feeds}. If a tool or the sign-in does not work, tell me what is missing."
+        }
+      ]
+    },
+    {
+      "id": "alpaca-real",
+      "name": "Alpaca, real money",
+      "note": "You enter a key. An agent that has it can place orders, and you can lose money. Read the guide first.",
+      "server": "alpaca-real",
+      "steps": [
+        {
+          "words": "Sign in at Alpaca, or open an account there. Go to your live account and find API Keys, and make an API key. Keep the page open: it shows the secret once.",
+          "link": "https://app.alpaca.markets/"
+        },
+        {
+          "words": "Alpaca's tool runs with a free program called uv. Install it, if you do not have it yet.",
+          "link": "https://docs.astral.sh/uv/getting-started/installation/"
+        },
+        {
+          "words": "Open a terminal on the computer Lillignode runs on, and run this line. It asks for your key and your secret. Paste each there and press Enter. They go into your agent's own settings on this computer.",
+          "line": {
+            "Claude Code": "printf 'Key: '; read -rs K; printf '\\nSecret: '; read -rs S; echo; claude mcp add alpaca-real --scope user --transport stdio uvx alpaca-mcp-server --env ALPACA_PAPER_TRADE=false --env ALPACA_API_KEY=\"$K\" --env ALPACA_SECRET_KEY=\"$S\"",
+            "Codex": "printf 'Key: '; read -rs K; printf '\\nSecret: '; read -rs S; echo; codex mcp add alpaca-real --env ALPACA_PAPER_TRADE=false --env ALPACA_API_KEY=\"$K\" --env ALPACA_SECRET_KEY=\"$S\" uvx alpaca-mcp-server"
+          },
+          "line_windows": {
+            "Claude Code": "$k = Read-Host 'Key'; $s = Read-Host 'Secret'; claude mcp add alpaca-real --scope user --transport stdio uvx alpaca-mcp-server --env ALPACA_PAPER_TRADE=false --env \"ALPACA_API_KEY=$k\" --env \"ALPACA_SECRET_KEY=$s\"",
+            "Codex": "$k = Read-Host 'Key'; $s = Read-Host 'Secret'; codex mcp add alpaca-real --env ALPACA_PAPER_TRADE=false --env \"ALPACA_API_KEY=$k\" --env \"ALPACA_SECRET_KEY=$s\" uvx alpaca-mcp-server"
+          }
+        },
+        {
+          "words": "Close your agent and start it again. It finds a new connection only when it starts."
+        },
+        {
+          "words": "Ask your agent to show the account. The desk fills in when it saves the first numbers.",
+          "ask": "Show my real Alpaca account on my Trading desk, a mod for Lillignode. First read {mods}/trading-desk/guide.md, which has the form of a feed. Read the account with the alpaca-real tools you have, and only read: place no order. Never ask me to paste a password or a key into this chat. Save the numbers once now, as a feed whose name starts with trading-, in {feeds}. If a tool or the sign-in does not work, tell me what is missing."
+        }
+      ]
+    },
+    {
+      "id": "robinhood",
+      "name": "Robinhood, real money",
+      "note": "You sign in at Robinhood, with no key. The agent can read all your accounts there, and trade in a separate one that you open for it.",
+      "server": "robinhood-trading",
+      "steps": [
+        {
+          "words": "Read what Robinhood lets an agent do, and how to have it ask you before each trade. That is off until you turn it on.",
+          "link": "https://robinhood.com/us/en/support/articles/trading-with-your-agent/"
+        },
+        {
+          "words": "Open a terminal on the computer Lillignode runs on, and run this line.",
+          "line": {
+            "Claude Code": "claude mcp add robinhood-trading --scope user --transport http https://agent.robinhood.com/mcp/trading",
+            "Codex": "codex mcp add robinhood-trading --url https://agent.robinhood.com/mcp/trading"
+          }
+        },
+        {
+          "words": "Close your agent and start it again. It finds a new connection only when it starts."
+        },
+        {
+          "words": "Sign in on Robinhood's own page, which opens in your browser. In Claude Code, type /mcp in its pane and choose robinhood-trading. For Codex, run codex mcp login robinhood-trading in the terminal."
+        },
+        {
+          "words": "Ask your agent to show the account. The desk fills in when it saves the first numbers.",
+          "ask": "Show my Robinhood account on my Trading desk, a mod for Lillignode. First read {mods}/trading-desk/guide.md, which has the form of a feed. Read the account with the robinhood-trading tools you have, and only read: place no order. Never ask me to paste a password or a key into this chat. Save the numbers once now, as a feed whose name starts with trading-, in {feeds}. If a tool or the sign-in does not work, tell me what is missing."
+        }
+      ]
+    }
   ]
 }

@@ -14,18 +14,18 @@ This desk shows your brokerage accounts, prices and waiting orders in one pane. 
 
 ## Start with practice money
 
-The desk starts on practice money. You need a practice account and an agent to connect it.
+The desk starts on practice money. Press **Connect**. The button is at the top of the desk, beside Trading desk in Settings, and beside it under Mods.
 
-1. Open an account at Alpaca. A practice account, which they call paper trading, is free.
-2. Turn on this mod. Press the button on the empty desk that asks your agent to set it up. Read the message, then send it.
-3. Sign in, or type your key, where Alpaca's own tool asks for it. The key stays with that tool. Lillignode never sees it.
-4. The desk fills in when the agent saves the first numbers.
+1. Choose **Alpaca, practice money**. A practice account, which they call paper trading, is free.
+2. Follow the steps. One opens Alpaca's page, where you sign in and make a key. One has a line to run in a terminal, which asks for that key.
+3. The line gives the key to your agent's own program, which keeps it in its settings on this computer. Lillignode never sees it. Anyone who can read those settings can read the key.
+4. The last step writes a message to your agent. Read it, then send it. The desk fills in when the agent saves the first numbers.
 
 ## Change to real money
 
 1. Read "Be careful" above.
 2. Open Settings, find Trading desk under Your mods, and choose **Real money**. It changes at once, and so does the desk. Choose **Practice money** to go back.
-3. The desk now shows your real accounts alone. If none is connected, press the button that asks your agent to set one up.
+3. The desk now shows your real accounts alone. If none is connected, press **Connect**. You enter a key for Alpaca, and sign in on Robinhood's own page.
 
 ## What each broker allows
 

@@ -9,7 +9,7 @@ A mod changes the page of [Lillignode](https://github.com/kuma-djt/lillignode): 
 | `decision-hub` | Everything that waits for you, from every agent, in one pane you can answer from |
 | `quick-asks` | What you ask agents again and again, one press each. Change the list to your own |
 | `trading-desk` | Your brokerage accounts, prices and orders in one pane, on practice money until you change it. It cannot place an order: it writes one for your agent, and you send it. Read its guide first |
-| `widget-board` | Your own widgets, in sections, kept up to date by the connectors your agents have |
+| `widget-board` | A board of your own widgets in each project. You say what to see, and an agent builds it |
 | `blueprint` | A look and a layout with no code: only values to change |
 | `agent-count` | How many of your agents are working, done or need you. A small one to learn from |
 
