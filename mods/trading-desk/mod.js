@@ -60,6 +60,8 @@ const form = el("div", { id: "form" },
 const formWhy = el("p", { className: "quiet" });
 ticket.append(el("h2", {}, "Order ticket"), form, formWhy);
 
+// An order typed for one account is never left standing in another.
+function clear() { count.value = 1; limit.value = ""; order.side = "buy"; }
 function begin() {
   const p = priceOf(sign.value);
   if (!limit.value && p && known(p.price)) limit.value = p.price.toFixed(2);
@@ -94,7 +96,7 @@ function send() {
 
 function drawTop() {
   const names = Object.keys(feeds), f = feed();
-  put(head, el("div", { className: "tabs", role: "group", ariaLabel: "Account" }, names.map((n) => press(n, { ariaPressed: String(n === account), onclick: () => { account = n; limit.value = ""; span = null; draw(); begin(); } }, feeds[n].data.name || n))),
+  put(head, el("div", { className: "tabs", role: "group", ariaLabel: "Account" }, names.map((n) => press(n, { ariaPressed: String(n === account), onclick: () => { account = n; clear(); span = null; draw(); begin(); } }, feeds[n].data.name || n))),
     el("p", { id: "from" }, el("b", { className: "badge" + (real ? " real" : "") }, real ? "Real money" : "Practice money"), f.made_up && el("b", { className: "badge" }, "Made-up numbers"),
       el("span", { className: "quiet" }, `From ${f.from}, ${age(f.at)}`), old(f) && el("b", { className: "badge real" }, "Old prices"), f.problem && el("span", {}, f.problem)));
 }
@@ -165,7 +167,7 @@ function draw() {
   put(trouble, broken.map((words) => el("p", {}, words)));
   drawCrew();
   if (!names.length) return drawEmpty();
-  if (!names.includes(account)) account = names[0];
+  if (!names.includes(account)) { account = names[0]; clear(); }
   // What is not in the form this desk knows is said, and the other accounts can still be opened.
   try { drawTop(); drawTicket(); drawLists(); drawValue(); } catch {
     desk.hidden = true;
@@ -187,7 +189,6 @@ on((state) => {
   others = all.filter(([, f]) => f.data).length - mine.length;
   broken = all.filter(([, f]) => !f.data).map(([name, f]) => f.problem || `${name} has no numbers in it.`);
   feeds = state.feeds && Object.fromEntries(mine);
-  // The other kind of money is another desk: nothing typed for one is left standing in it.
-  if (real !== was) { count.value = 1; limit.value = ""; order.side = "buy"; }
+  if (real !== was) clear();
   draw();
 });

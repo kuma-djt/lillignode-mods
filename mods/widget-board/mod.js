@@ -22,7 +22,7 @@ const SHAPES = {
   number: (d) => [el("strong", {}, say(d.value, d.unit)), d.note && el("p", { className: "quiet" }, d.note)],
   part: (d) => [el("strong", {}, `${say(d.value)} of ${say(d.of)}`), el("div", { className: "bar" }, el("i", { style: `width:${known(d.value) && d.of > 0 ? Math.min(100, d.value / d.of * 100) : 0}%` })), d.note && el("p", { className: "quiet" }, d.note)],
   columns: (d) => {
-    const top = Math.max(...d.points.map((p) => p[1]), 1), n = d.points.length, said = el("p", { className: "quiet" }), rest = `Highest ${say(top, d.unit)}, ${d.points.find((p) => p[1] === top)?.[0]}`;
+    const high = Math.max(...d.points.map((p) => p[1]).filter(known)), top = high > 0 ? high : 1, n = d.points.length, said = el("p", { className: "quiet" }), rest = known(high) ? `Highest ${say(high, d.unit)}, ${d.points.find((p) => p[1] === high)[0]}` : "";
     said.textContent = rest;
     const bars = el("div", { className: "columns", role: "img", ariaLabel: d.points.map((p) => p[0] + " " + say(p[1], d.unit)).join(", "), onpointerleave: () => { said.textContent = rest; } },
       d.points.map((p, i) => el("span", { className: i === n - 1 ? "now" : "", onpointerenter: () => { said.textContent = `${p[0]}: ${say(p[1], d.unit)}`; } }, el("i", { style: `height:${Math.max(2, p[1] / top * 100)}%` }))));
