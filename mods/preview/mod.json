@@ -1,0 +1,10 @@
+{
+  "name": "Preview",
+  "about": "The pages your agent makes, live beside it. Try them, pick one, or press any part to change it.",
+  "version": "0.1.0",
+  "by": "Lillignode",
+  "reads": ["agents"],
+  "shows": "previews",
+  "asks": ["send", "keep"],
+  "layout": { "row": ["agent", "pane"], "shares": [0.4, 0.6] }
+}
