@@ -44,8 +44,8 @@ h3 { color: var(--muted); font-size: var(--t-sm); margin-bottom: var(--s1); }
 strong { display: block; font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -.02em; }
 strong small { font-size: var(--t-sm); font-weight: 400; letter-spacing: 0; }
 .why { margin-top: var(--s2); font-size: var(--t-sm); line-height: var(--lh-sm); }
-footer { display: flex; align-items: center; gap: var(--s2); margin-top: var(--s2); font-size: var(--t-sm); }
-footer span { flex: 1; min-width: 0; }
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-top: var(--s2); font-size: var(--t-sm); }
+footer span { flex: 1 1 8em; min-width: 0; }
 footer button { box-shadow: none; padding: 0 var(--s2); margin-right: calc(-1 * var(--s2)); font-size: var(--t-sm); color: var(--muted); }
 .bar { height: 6px; margin: var(--s2) 0; border-radius: 3px; background: var(--faint); overflow: hidden; }
 .bar i { display: block; height: 100%; border-radius: 3px; background: var(--text); }
