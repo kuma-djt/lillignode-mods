@@ -162,7 +162,7 @@ const order = async (n) => {
   const what = words.trim();
   if (!what) { say("Say what you want to see first."); document.getElementById("ask").focus(); return; }
   const many_ = n > 1 ? `Make ${n} pages that answer this in really different ways, so that I can pick one` : "Make one page for this";
-  const text = `${many_}: ${what}\n\nSave each as one HTML file in ${FOLDER}/<a short name for this>/ in this project, named ${["a", "b", "c", "d"].slice(0, n).map((l) => `${l}-<what it is>.html`).join(", ")}. I see each one beside you as soon as it is saved, in a closed box:\n- It has to really work: buttons, forms and made-up data in the page itself.\n- Everything it uses is in that folder. Nothing from the internet, no frames and no browser storage.\n- It has to fit a phone too.\nThen stop, tell me in one line each how they differ, and wait for my pick. Change nothing else in the project.`;
+  const text = `${many_}: ${what}\n\nSave each as one HTML file in ${FOLDER}/<a short name for this>/ in this project, named ${["a", "b", "c", "d"].slice(0, n).map((l) => `${l}-<what it is>.html`).join(", ")}. I see each one beside you as soon as it is saved, in a closed box:\n- It has to really work: buttons, forms and made-up data in the page itself.\n- Everything it uses is in that folder. Nothing from the internet, no frames and no browser storage.\n- It has to fit a phone too, and measure itself again when its size changes.\nThen stop, tell me in one line each how they differ, and wait for my pick. Change nothing else in the project.`;
   if (await tell(text, (name) => `Sent to ${name}. Each page shows up here once it is saved.`)) { words = ""; asking = false; begin.dataset.key = ""; draw(); }
 };
 
