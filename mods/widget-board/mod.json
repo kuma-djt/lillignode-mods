@@ -1,0 +1,9 @@
+{
+  "name": "Widget board",
+  "about": "A board of your own widgets in each project. You say what to see, and an agent builds it.",
+  "version": "0.1.0",
+  "by": "Lillignode",
+  "reads": ["agents"],
+  "feeds": ["widget-*"],
+  "asks": ["open", "send", "keep", "pane", "helper"]
+}
