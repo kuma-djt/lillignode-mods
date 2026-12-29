@@ -1,0 +1,10 @@
+{
+  "name": "Music studio",
+  "about": "Beats, samples and a mixing desk in the middle, with your agents writing takes beside it.",
+  "version": "0.1.0",
+  "by": "Lillignode",
+  "reads": ["agents"],
+  "shows": "music",
+  "asks": ["send", "keep", "helper", "bring", "download"],
+  "layout": { "row": ["agent", "pane"], "shares": [0.28, 0.72] }
+}
