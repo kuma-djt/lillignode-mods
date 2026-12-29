@@ -1,6 +1,6 @@
 # Mods for Lillignode
 
-A mod changes the page of [Lillignode](https://github.com/kuma-djt/lillignode): it can add a pane, change the look, set out the panes, or all three. These need Lillignode 0.6 or later, and `preview` the version after 0.6. They do not show on the older page (`"page_look": "next"` in its settings).
+A mod changes the page of [Lillignode](https://github.com/kuma-djt/lillignode): it can add a pane, change the look, set out the panes, or all three. These need Lillignode 0.6 or later. They do not show on the older page (`"page_look": "next"` in its settings).
 
 | Mod | What it does |
 |---|---|
@@ -9,10 +9,11 @@ A mod changes the page of [Lillignode](https://github.com/kuma-djt/lillignode): 
 | `decision-hub` | Everything that waits for you, from every agent, in one pane you can answer from |
 | `quick-asks` | What you ask agents again and again, one press each. Change the list to your own |
 | `trading-desk` | Your brokerage accounts, prices and orders in one pane, on practice money until you change it. It cannot place an order: it writes one for your agent, and you send it. Read its guide first |
-| `preview` | The pages your agent makes, live beside it. Try them, pick one, or press any part to change it |
 | `widget-board` | A board of your own widgets in each project. You say what to see, and an agent builds it |
 | `blueprint` | A look and a layout with no code: only values to change |
 | `agent-count` | How many of your agents are working, done or need you. A small one to learn from |
+
+`preview` is here too, for the version after 0.6: the pages your agent makes, live beside it, to try, pick from and change. It cannot be got on the page until then.
 
 ## Get one
 
@@ -29,4 +30,4 @@ It arrives turned off. Before you turn it on, the page says what it will be able
 
 On the page, open **Mods**, say what you want, and press **Make it**. An agent writes it while the page changes beside you. [The guide](https://github.com/kuma-djt/lillignode/blob/main/docs/mods.md) says how a mod is written.
 
-To add yours here, put its files in `mods/<name>/`, add it to `index.json`, and run `node check.mjs`.
+To add yours here, put its files in `mods/<name>/`, add it to `index.json`, and run `node check.mjs`. One that needs a version of Lillignode that is not out yet goes under `later` there, which nobody is offered.
