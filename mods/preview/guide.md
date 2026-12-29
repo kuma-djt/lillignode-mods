@@ -12,7 +12,7 @@ You can also just ask an agent for a page in its own message box. Tell it to sav
 
 ## Pick one
 
-- **Side by side** shows up to four. **One at a time** has them all.
+- **Side by side** shows up to four. **One at a time** has them all. A phone shows one at a time.
 - **Pick** tells the agent which one, and it carries on with that. The others stay in the folder.
 - **Change my pick** takes the pick away here. The agent hears of it when you pick again.
 
