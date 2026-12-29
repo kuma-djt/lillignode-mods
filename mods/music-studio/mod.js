@@ -67,7 +67,7 @@ const roundOf = (first, build, steps, last) => {
       const h = helperNamed(who), is = h && !off.includes(who);
       return el("li", { className: is ? (h.state === "work" ? "now" : "") : "off" }, h
         ? pressed([el("b", {}, name), el("span", {}, is ? h.name : "Left out")], is, () => { keeps({ skips: is ? [...off, who] : off.filter((x) => x !== who) }); draw(); }, { title: is ? "Press to leave this out" : "Press to put this back" })
-        : el("button", { disabled: !lead(), onclick: () => hire(who, words) }, el("b", {}, name), el("span", {}, `Add a ${who}`)));
+        : el("button", { disabled: !lead(), onclick: () => hire(who, words) }, el("b", {}, name), el("span", {}, `Add ${/^[aeiou]/.test(who) ? "an" : "a"} ${who}`)));
     }),
     el("li", { className: "you" }, el("div", {}, el("b", {}, last), el("span", {}, "You"))),
   ]);

@@ -67,7 +67,7 @@ const roundOf = (first, build, steps, last) => {
       const h = helperNamed(who), is = h && !off.includes(who);
       return el("li", { className: is ? (h.state === "work" ? "now" : "") : "off" }, h
         ? pressed([el("b", {}, name), el("span", {}, is ? h.name : "Left out")], is, () => { keeps({ skips: is ? [...off, who] : off.filter((x) => x !== who) }); draw(); }, { title: is ? "Press to leave this out" : "Press to put this back" })
-        : el("button", { disabled: !lead(), onclick: () => hire(who, words) }, el("b", {}, name), el("span", {}, `Add a ${who}`)));
+        : el("button", { disabled: !lead(), onclick: () => hire(who, words) }, el("b", {}, name), el("span", {}, `Add ${/^[aeiou]/.test(who) ? "an" : "a"} ${who}`)));
     }),
     el("li", { className: "you" }, el("div", {}, el("b", {}, last), el("span", {}, "You"))),
   ]);
@@ -243,7 +243,7 @@ When you are given a build:
 ];
 const RULES = `How a build is made, so that it plays in the Game studio:
 - A folder of its own in ${FOLDER}, with an ${PAGE} that starts the game by itself. Every file it needs is in that folder. Nothing comes from the internet: no CDN, no web fonts. JavaScript modules and WebAssembly work, workers from a file do not.
-- It fills its window, whatever the size, measures it again on "resize" because it can be 0 at the start, and shows on its first screen which keys it uses.
+- It fills its window, whatever the size, measures it again on "resize" because it can be 0 at the start, and shows on its first screen which keys it uses. A phone has no keys, so a touch does the same.
 - It pauses when its window loses the keyboard (the "blur" event), and starts its sound only after a key or a press.
 - window.moment = () => "Level 2, 40 points" says where the player is, in a few words. That comes with my notes.
 - localStorage works while the game runs, and is empty when it is read again.

@@ -42,7 +42,11 @@ textarea { resize: none; field-sizing: content; max-height: 110px; }
   .hunt li { grid-template-columns: minmax(0, 1fr); }
   .row { flex-wrap: wrap; }
   .row > textarea { flex: 1 1 100%; }
-  .round { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* One line each, moved sideways, so that what is above keeps the room. */
+  .chips, .round { overflow-x: auto; scrollbar-width: none; }
+  .chips { flex-wrap: nowrap; }
+  .chips button { flex: none; }
+  .round { grid-auto-columns: minmax(max-content, 1fr); }
 }
 @media (max-height: 620px) { .studio { height: auto; } .scroll { overflow: visible; } }
 /* The end of what is the same. */
