@@ -9,7 +9,7 @@ const TRIES = { bigger: /big|larg|grow/i, smaller: /small|shrink|tin(y|ier)/i, r
 let state = null, question = null, current = null, side = null, wide = null, editing = false, asking = false, part = null;
 let to = null, busy = false, words = "";
 const boxes = new Map(); // each page that is shown, by its path
-const changes = []; // what the person wants changed and has not sent yet: {page, path, text, fill, words, colour, note}
+let changes = []; // what the person wants changed and has not sent yet: {project, page, path, text, fill, words, colour, note}
 const picked = new Map(); // a pick just made, until the state has it: by project and question
 
 // ---------- what there is ----------
@@ -35,10 +35,12 @@ const questionsIn = (files) => {
   return [...all.values()].filter((q) => q.pages.length).sort((a, b) => b.changed - a.changed);
 };
 const project = () => (state && state.front ? state.front.id : null);
+// Two projects may have a page of the same name.
+const changesOn = (page) => changes.filter((c) => c.project === project() && c.page === page);
 const questions = () => (state && state.pages ? questionsIn(state.pages.files) : []);
 const now = () => { const all = questions(); return all.find((q) => q.id === question) || all[0] || null; };
-const kept = () => (state.kept && state.kept[project()] && state.kept[project()].value) || {};
-const pickOf = (q) => { const key = project() + "/" + q.id; return picked.has(key) ? picked.get(key) : (kept().picks || {})[q.id] || null; };
+const keptFor = (id) => (state.kept && state.kept[id] && state.kept[id].value) || {};
+const pickOf = (q) => { const key = project() + "/" + q.id; return picked.has(key) ? picked.get(key) : (keptFor(project()).picks || {})[q.id] || null; };
 const crew = () => state.agents.filter((a) => a.in === project());
 const sendsTo = () => crew().find((a) => a.key === to) || crew().find((a) => a.lead) || crew()[0] || null;
 const roomy = () => document.body.clientWidth >= 560;
@@ -70,7 +72,7 @@ const tell = async (text, done) => {
 const heard = (path) => (what) => {
   const box = boxes.get(path);
   if (!box) return;
-  if (what.ready) { box.shown.set(changes.filter((c) => c.page === path).map(trial)); box.shown.pick(editing && path === current); }
+  if (what.ready) { box.shown.set(changesOn(path).map(trial)); box.shown.pick(editing && path === current); }
   if (what.let_go) { edit(false); return; }
   if (what.part && editing && path === current) { part = what.part; fields(); return; }
   if (what.broke !== undefined || what.missing || what.outside) {
@@ -163,24 +165,24 @@ const order = async (n) => {
   if (!what) { say("Say what you want to see first."); document.getElementById("ask").focus(); return; }
   const many_ = n > 1 ? `Make ${n} pages that answer this in really different ways, so that I can pick one` : "Make one page for this";
   const text = `${many_}: ${what}\n\nSave each as one HTML file in ${FOLDER}/<a short name for this>/ in this project, named ${["a", "b", "c", "d"].slice(0, n).map((l) => `${l}-<what it is>.html`).join(", ")}. I see each one beside you as soon as it is saved, in a closed box:\n- It has to really work: buttons, forms and made-up data in the page itself.\n- Everything it uses is in that folder. Nothing from the internet, no frames and no browser storage.\n- It has to fit a phone too, and measure itself again when its size changes.\nThen stop, tell me in one line each how they differ, and wait for my pick. Change nothing else in the project.`;
-  if (await tell(text, (name) => `Sent to ${name}. Each page shows up here once it is saved.`)) { words = ""; asking = false; begin.dataset.key = ""; draw(); }
+  if (await tell(text, (name) => `Sent to ${name}. Each page shows up here once it is saved.`)) { if (words.trim() === what) words = ""; asking = false; begin.dataset.key = ""; draw(); }
 };
 
 // ---------- picking ----------
-const store = async (q, path) => {
-  const id = project(), picks = { ...kept().picks };
+const store = async (id, q, path) => {
+  const before = keptFor(id), picks = { ...before.picks };
   delete picks[q.id];
   if (path) picks[q.id] = path;
   picked.set(id + "/" + q.id, path);
   draw();
-  const went = await keep(id, { ...kept(), picks });
+  const went = await keep(id, { ...before, picks });
   if (went.outcome !== "sent") say(`${said.textContent} It is not remembered for later. ${went.words}`);
 };
 const pick = async (q, p) => {
-  const others = q.pages.length > 1 ? " Leave the other pages in that folder as they are." : "";
-  if (await tell(`I pick ${p.letter}, "${p.name}": ${FOLDER}/${p.path}. Carry on with that one.${others}`, (name) => `You picked ${p.letter}. ${name} carries on with it.`)) { current = p.path; store(q, p.path); }
+  const id = project(), others = q.pages.length > 1 ? " Leave the other pages in that folder as they are." : "";
+  if (await tell(`I pick ${p.letter}, "${p.name}": ${FOLDER}/${p.path}. Carry on with that one.${others}`, (name) => `You picked ${p.letter}. ${name} carries on with it.`)) { if (project() === id) current = p.path; store(id, q, p.path); }
 };
-const unpick = (q) => { say("No page is picked now. Your agent hears of it when you pick again."); store(q, null); };
+const unpick = (q) => { say("No page is picked now. Your agent hears of it when you pick again."); store(project(), q, null); };
 const mend = async (p, box) => {
   const lines = box.wrong.map((line) => `- ${line}`).join("\n");
   await tell(`Something in ${FOLDER}/${p.path} does not work:\n${lines}\n\nFix it in that file. It runs in a closed box: everything it uses has to be in its folder, with nothing from the internet.`, (name) => `Sent to ${name}. The page is read again once it is saved.`);
@@ -192,7 +194,7 @@ const saysOf = (c) => [c.words !== undefined && `words to ${JSON.stringify(c.wor
 // Where a part is, only when it reads as that: the page says it, and the person is not shown it.
 const PLACE = /^(#[\w-]+|[a-z][a-z0-9-]*)(:nth-of-type\(\d+\))?$/;
 const placeOf = (c) => (c.path.length <= 300 && c.path.split(" > ").every((one) => PLACE.test(one)) ? `, at \`${c.path}\`` : "");
-const mineNow = () => changes.filter((c) => c.page === current && saysOf(c));
+const mineNow = () => changesOn(current).filter(saysOf);
 function edit(is) {
   editing = is; part = null;
   draw();
@@ -201,8 +203,8 @@ function edit(is) {
   fields();
 }
 const change = (what) => {
-  let c = changes.find((x) => x.page === current && x.path === part.path);
-  if (!c) changes.push(c = { page: current, path: part.path, text: part.text || part.tag, fill: part.fill });
+  let c = changesOn(current).find((x) => x.path === part.path);
+  if (!c) changes.push(c = { project: project(), page: current, path: part.path, text: part.text || part.tag, fill: part.fill });
   Object.assign(c, what);
   if (!("note" in what)) boxes.get(current).shown.set([{ ...trial(c), does: [] }]);
   list();
@@ -210,7 +212,7 @@ const change = (what) => {
 const listed = el("ul"), sends = el("div", { className: "acts" });
 function list() {
   const mine = mineNow(), agent = sendsTo();
-  listed.replaceChildren(...mine.map((c) => el("li", {}, el("span", {}, el("b", {}, c.text), " ", saysOf(c)), el("button", { ariaLabel: `Take back the change to ${c.text}`, onclick: () => { changes.splice(changes.indexOf(c), 1); if (part && part.path === c.path) part = null; again(current); fields(); } }, "Take back"))));
+  listed.replaceChildren(...mine.map((c) => el("li", {}, el("span", {}, el("b", {}, c.text), " ", saysOf(c)), el("button", { ariaLabel: `Take back the change to ${c.text}`, onclick: () => { changes = changes.filter((x) => x !== c); if (part && part.path === c.path) part = null; again(current); fields(); } }, "Take back"))));
   sends.replaceChildren(...(mine.length && agent ? [el("button", { className: "main", disabled: busy, onclick: sendChanges }, `Send ${mine.length === 1 ? "1 change" : mine.length + " changes"} to ${agent.name}`)] : []));
 }
 // The part that was pressed, with what can be changed about it.
@@ -218,7 +220,7 @@ function fields() {
   if (!editing) return;
   if (!part) panel.replaceChildren(el("p", {}, "Press any part of the page. Its own buttons are off until you are done."), listed, sends);
   else {
-    const c = changes.find((x) => x.page === current && x.path === part.path) || {}, colour = c.colour || part.colour || "#000000", swatches = el("div", { className: "swatches", role: "group", ariaLabel: part.fill ? "Background" : "Color" });
+    const c = changesOn(current).find((x) => x.path === part.path) || {}, colour = c.colour || part.colour || "#000000", swatches = el("div", { className: "swatches", role: "group", ariaLabel: part.fill ? "Background" : "Color" });
     const any = el("input", { type: "color", value: colour, ariaLabel: "Any color", oninput: (e) => { change({ colour: e.target.value }); mark(e.target.value); } });
     const mark = (is) => { for (const b of swatches.querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.colour === is); };
     swatches.append(...part.colours.map((one) => { const b = el("button", { ariaLabel: one, title: one, onclick: () => { change({ colour: one }); any.value = one; mark(one); } }); b.dataset.colour = one; b.style.background = one; return b; }), any);
@@ -234,13 +236,16 @@ function fields() {
   list();
 }
 const sendChanges = async () => {
-  const mine = mineNow(), path = current;
+  const mine = mineNow(), path = current, id = project(), asSent = new Map(mine.map((c) => [c, saysOf(c)]));
   const lines = mine.map((c) => `- ${JSON.stringify(c.text)}${placeOf(c)}: ${saysOf(c)}`).join("\n");
   const sent = await tell(`In ${FOLDER}/${path}, please change these parts. Each is named by its words and by where it is in the page.\n${lines}\n\nChange nothing else, and save the file.`, (name) => `Sent to ${name}. The page is read again once it is saved.`);
   if (!sent) { list(); return; }
+  // What was changed again while this was on its way was not sent, and stays.
+  changes = changes.filter((c) => asSent.get(c) !== saysOf(c));
+  if (project() !== id) return;
   // What can be tried is on the page until the agent has saved it.
-  if (boxes.has(path)) boxes.get(path).shown.set(mine.map(trial).map((c) => ({ path: c.path, does: c.does })));
-  for (const c of mine) changes.splice(changes.indexOf(c), 1);
+  if (boxes.has(path)) boxes.get(path).shown.set(mine.filter((c) => !changes.includes(c)).map(trial).map((c) => ({ path: c.path, does: c.does })));
+  if (current !== path || mineNow().length) { list(); return; }
   edit(false);
 };
 
