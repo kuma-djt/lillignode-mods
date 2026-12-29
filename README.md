@@ -1,6 +1,6 @@
 # Mods for Lillignode
 
-A mod changes the page of [Lillignode](https://github.com/kuma-djt/lillignode): it can add a pane, change the look, set out the panes, or all three. These need the version after 0.5, with `"page_look": "react"` in its settings.
+A mod changes the page of [Lillignode](https://github.com/kuma-djt/lillignode): it can add a pane, change the look, set out the panes, or all three. These need Lillignode 0.6 or later. They do not show on the older page (`"page_look": "next"` in its settings).
 
 | Mod | What it does |
 |---|---|
