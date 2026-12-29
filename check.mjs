@@ -20,5 +20,9 @@ for (const file of Object.keys(ENDS)) {
   const [game, music] = ["game-studio", "music-studio"].map((id) => readFileSync(new URL(`mods/${id}/${file}`, import.meta.url), "utf8").split(ENDS[file]));
   if (game.length !== 2 || music.length !== 2 || game[0] !== music[0]) wrong.push(`${file}: the part that game-studio and music-studio share is not the same in both`);
 }
+// What a merge left undone.
+for (const file of ["README.md", "check.mjs", ...mods.flatMap((m) => m.files.map((f) => `mods/${m.id}/${f}`))]) {
+  if (/^(<{7}|>{7}) /m.test(readFileSync(new URL(file, import.meta.url), "utf8"))) wrong.push(`${file}: it holds both sides of a merge`);
+}
 console.log(wrong.length ? wrong.join("\n") : mods.length + " mods, all as index.json says");
 process.exit(wrong.length ? 1 : 0);
