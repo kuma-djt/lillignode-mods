@@ -1,7 +1,8 @@
 // A board of widgets for each project. A widget is a feed named widget-*: what it shows, where it came from, and when.
 // It is only data, so an agent can make one without writing code. guide.md has the form of each shape.
 // What is on a board, and where, is kept by Lillignode for the project: {by, widgets: [{id, wish, title, section,
-// agent, asked, at}]}. `at` has a place for each number of columns the board can have, as [x, y, wide, high].
+// agent, asked, had, at}]}. `had` is the date of the numbers it had when it was asked for. `at` has a place for each
+// number of columns the board can have, as [x, y, wide, high].
 const { on, el, open, send, keep, pane, helper } = lillignode;
 const known = (n) => typeof n === "number" && Number.isFinite(n);
 const say = (n, unit = "") => !known(n) ? "Not known" : (unit === "$" ? "$" : "") + n.toLocaleString("en-US") + (unit && unit !== "$" ? " " + unit : "");
@@ -31,7 +32,8 @@ const SHAPES = {
     return [el("strong", {}, say(d.points.at(-1)[1], d.unit), el("small", { className: "quiet" }, " " + d.points.at(-1)[0])), bars, el("div", { className: "ends quiet" }, el("span", {}, d.points[0][0]), el("span", {}, d.points.at(-1)[0])), said];
   },
   list: (d) => d.items.length ? el("ul", {}, d.items.map((i) => el("li", {}, el("b", {}, i[0]), i[1] && el("span", { className: "quiet" }, i[1])))) : el("p", { className: "quiet" }, d.none || "Nothing here."),
-  table: (d) => el("table", {}, el("thead", {}, el("tr", {}, d.names.map((n) => el("th", {}, n)))), el("tbody", {}, d.rows.map((r) => el("tr", {}, r.map((c) => el("td", {}, String(c ?? "Not known"))))))),
+  // In a narrow place a table of many columns stands as one block for each row, with the column's name before each value.
+  table: (d) => el("table", { className: d.names.length > 3 ? "many" : "" }, el("thead", {}, el("tr", {}, d.names.map((n) => el("th", {}, n)))), el("tbody", {}, d.rows.map((r) => el("tr", {}, r.map((c, i) => { const cell = el("td", {}, String(c ?? "Not known")); cell.dataset.name = d.names[i] ?? ""; return cell; }))))),
   // A drawing of one's own: outlines and words, with no code in it.
   drawing: (d) => [svg("svg", { viewBox: `0 0 ${Number(d.wide)} ${Number(d.high)}`, role: "img", "aria-label": d.says || d.title }, ...d.parts.map((p) => p.words ? text(p.words, { x: p.x, y: p.y, class: "t " + (p.tone || "") }) : svg("path", { d: p.path, class: "p " + (p.tone || "") }))), d.note && el("p", { className: "quiet" }, d.note)],
 };
@@ -89,7 +91,7 @@ async function ask(w, agent, words) {
 const again = async (w, f) => {
   const agent = crew().find((a) => a.name === w.agent) || maker1();
   if (!agent) return tell("Start an agent in this project first.");
-  if (!await change(w.id, { agent: agent.name, asked: Date.now() })) return undefined;
+  if (!await change(w.id, { agent: agent.name, asked: Date.now(), had: f?.data ? f.at : 0 })) return undefined;
   draw();
   return ask(w, agent, f && f.data ? `Bring my widget "${f.data.title || w.id}" up to date now${f.from ? " from " + f.from : ""}. ${about(w.id)}` : `Make a widget for my Widget board: ${w.wish}. ${about(w.id)}`);
 };
@@ -99,7 +101,7 @@ function going(w, f, folder) {
   if (sending.has(w.id)) return { words: Date.now() - sending.get(w.id) > ASKED_AFTER ? "Not sent yet. Answer the question above first." : "Sending it.", busy: true };
   if (unsent.has(w.id)) return { words: "Not sent. " + unsent.get(w.id), stuck: true };
   const ago = Date.now() - w.asked;
-  if (!w.asked || (f && f.data && ((known(f.at) && f.at >= w.asked - 60e3) || ago > 10 * 60e3))) return null;
+  if (!w.asked || (f && f.data && (f.at !== w.had || ago > 10 * 60e3))) return null;
   const agent = state.agents.find((a) => a.in === folder && a.name === w.agent), name = w.agent;
   if (!agent || ["exit", "stop"].includes(agent.state)) return { words: `${name} is not running any more.`, stuck: true };
   const since = ago < 60e3 ? "" : `, ${age(w.asked).replace(" ago", "")} so far`;
@@ -159,7 +161,7 @@ go.onclick = async () => {
 const ROW = 40, GAP = 12;
 const cols = () => { const w = board.clientWidth; return w >= 720 ? 6 : w >= 440 ? 4 : 2; };
 const SIZE = { number: [2, 3], part: [2, 4], columns: [2, 6], list: [2, 5], table: [4, 6], drawing: [4, 6] };
-const sizeOf = (w, n = cols()) => { const f = state.feeds?.[w.id], [wide, high] = SIZE[f?.data?.shape] || [2, 4], at = w.at?.[n] || []; return [Math.min(n, at[2] || (f?.data?.wide_card ? 4 : wide)), at[3] || high]; };
+const sizeOf = (w, n = cols()) => { const f = state.feeds?.[w.id], [wide, low] = SIZE[f?.data?.shape] || [2, 4], high = f?.data?.shape === "table" ? Math.max(low, Math.min(10, 3 + (f.data.rows?.length || 0))) : low, at = w.at?.[n] || []; return [Math.min(n, at[2] || (f?.data?.wide_card ? 4 : wide)), at[3] || high]; };
 const hits = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
 // The first room for one, reading along the rows.
 function room(others, w, n = cols()) {

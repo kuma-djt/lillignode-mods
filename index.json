@@ -6,10 +6,12 @@
     { "id": "quick-asks", "name": "Quick asks", "about": "What you ask agents again and again, one press each. You read it and send it.", "version": "0.1.0", "files": ["mod.json", "mod.js", "mod.css"] },
     { "id": "blueprint", "name": "Blueprint", "about": "A drawing-board blue, square corners, and the plan beside your agent. No code, only values to change.", "version": "0.1.0", "files": ["mod.json"] },
     { "id": "trading-desk", "name": "Trading desk", "about": "Your accounts, prices and orders in one pane. An order is written for your agent, and you send it.", "version": "0.1.0", "files": ["mod.json", "mod.js", "mod.css", "guide.md"] },
-    { "id": "game-studio", "name": "Game studio", "about": "Play the game your agents build, in the middle, and send them notes on what should change.", "version": "0.1.0", "files": ["mod.json", "mod.js", "mod.css", "guide.md"] },
-    { "id": "music-studio", "name": "Music studio", "about": "Beats, samples and a mixing desk in the middle, with your agents writing takes beside it.", "version": "0.1.0", "files": ["mod.json", "mod.js", "mod.css", "guide.md"] },
-    { "id": "preview", "name": "Preview", "about": "The pages your agent makes, live beside it. Try them, pick one, or press any part to change it.", "version": "0.1.0", "files": ["mod.json", "mod.js", "mod.css", "guide.md"] },
     { "id": "widget-board", "name": "Widget board", "about": "A board of your own widgets in each project. You say what to see, and an agent builds it.", "version": "0.1.0", "files": ["mod.json", "mod.js", "mod.css", "guide.md"] },
     { "id": "agent-count", "name": "Agent count", "about": "How many of your agents are working, done or need you. A small one to learn from.", "version": "0.1.0", "files": ["mod.json", "mod.js"] }
+  ],
+  "later": [
+    { "id": "game-studio", "name": "Game studio", "about": "Play the game your agents build, in the middle, and send them notes on what should change.", "version": "0.1.0", "files": ["mod.json", "mod.js", "mod.css", "guide.md"] },
+    { "id": "music-studio", "name": "Music studio", "about": "Beats, samples and a mixing desk in the middle, with your agents writing takes beside it.", "version": "0.1.0", "files": ["mod.json", "mod.js", "mod.css", "guide.md"] },
+    { "id": "preview", "name": "Preview", "about": "The pages your agent makes, live beside it. Try them, pick one, or press any part to change it.", "version": "0.1.0", "files": ["mod.json", "mod.js", "mod.css", "guide.md"] }
   ]
 }

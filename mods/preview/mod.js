@@ -6,7 +6,7 @@ const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 // Notes that can be tried on the page at once. Any other words wait for the agent.
 const TRIES = { bigger: /big|larg|grow/i, smaller: /small|shrink|tin(y|ier)/i, rounder: /round|soft/i, bolder: /bold|heav|strong/i };
 
-let state = null, question = null, current = null, side = null, wide = true, editing = false, asking = false, part = null;
+let state = null, question = null, current = null, side = null, wide = null, editing = false, asking = false, part = null;
 let to = null, busy = false, words = "";
 const boxes = new Map(); // each page that is shown, by its path
 const changes = []; // what the person wants changed and has not sent yet: {page, path, text, fill, words, colour, note}
@@ -41,7 +41,11 @@ const kept = () => (state.kept && state.kept[project()] && state.kept[project()]
 const pickOf = (q) => { const key = project() + "/" + q.id; return picked.has(key) ? picked.get(key) : (kept().picks || {})[q.id] || null; };
 const crew = () => state.agents.filter((a) => a.in === project());
 const sendsTo = () => crew().find((a) => a.key === to) || crew().find((a) => a.lead) || crew()[0] || null;
-const many = () => side ?? document.body.clientWidth >= 560;
+const roomy = () => document.body.clientWidth >= 560;
+// A phone, by touch: one page at a time there, as wide as the phone until the person says otherwise.
+const phone = () => !roomy() && matchMedia("(hover: none)").matches;
+const many = () => !phone() && (side ?? roomy());
+const asWide = () => wide ?? !phone();
 
 // ---------- what stands there for good ----------
 const said = el("p", { id: "said", role: "status" });
@@ -94,23 +98,26 @@ function draw() {
   if (!state) return;
   const q = now(), all = questions(), agent = sendsTo();
   if (q && !q.pages.some((p) => p.path === current)) { const mine = pickOf(q); current = (q.pages.find((p) => p.path === mine) || q.pages[0]).path; if (editing) edit(false); }
+  // Changing a part on a phone, there is room for the page and what can be changed, and nothing else.
+  const alone = editing && phone();
+  document.getElementById("mod").className = alone ? "alone" : "";
   const together = many() && !editing && q && q.pages.length > 1, starts = asking || !q;
   const pages = q ? (together ? q.pages.slice(0, MOST_BOXES) : q.pages.filter((p) => p.path === current)) : [];
   for (const path of [...boxes.keys()]) if (!pages.some((p) => p.path === path)) drop(path);
 
-  fill(bar, JSON.stringify([!q, together, wide, editing, asking, busy, q && q.id, all.map((x) => [x.id, x.name]), agent && agent.key, crew().map((a) => [a.key, a.name]), q && q.pages.length]), () => [
-    all.length > 1 && el("select", { ariaLabel: "What the pages are for", onchange: (e) => { question = e.target.value; current = null; edit(false); } }, all.map((x) => el("option", { value: x.id, selected: x.id === q.id }, x.name))),
-    q && q.pages.length > 1 && el("div", { className: "seg", role: "group", ariaLabel: "Show" }, choice("Side by side", together, () => { side = true; edit(false); }), choice("One at a time", !together, () => { side = false; draw(); })),
-    q && el("div", { className: "seg", role: "group", ariaLabel: "Width" }, choice("Computer", wide, () => { wide = true; draw(); }), choice("Phone", !wide, () => { wide = false; draw(); })),
+  fill(bar, JSON.stringify([!q, together, phone(), asWide(), editing, asking, busy, q && q.id, all.map((x) => [x.id, x.name]), agent && agent.key, crew().map((a) => [a.key, a.name]), q && q.pages.length]), () => [
+    !alone && all.length > 1 && el("select", { ariaLabel: "What the pages are for", onchange: (e) => { question = e.target.value; current = null; edit(false); } }, all.map((x) => el("option", { value: x.id, selected: x.id === q.id }, x.name))),
+    q && q.pages.length > 1 && !phone() && el("div", { className: "seg", role: "group", ariaLabel: "Show" }, choice("Side by side", together, () => { side = true; edit(false); }), choice("One at a time", !together, () => { side = false; draw(); })),
+    q && !alone && el("div", { className: "seg", role: "group", ariaLabel: "Width" }, choice("Computer", asWide(), () => { wide = true; draw(); }), choice("Phone", !asWide(), () => { wide = false; draw(); })),
     q && el("button", { className: "edit", ariaPressed: String(editing), disabled: busy, onclick: () => edit(!editing) }, editing ? "Done changing" : "Change a part"),
-    q && el("button", { ariaPressed: String(asking), onclick: () => { asking = !asking; draw(); } }, asking ? "Close" : "New pages"),
-    crew().length > 1 && el("label", { className: "quiet" }, "Send to ", el("select", { ariaLabel: "Which agent to send to", onchange: (e) => { to = Number(e.target.value); draw(); } }, crew().map((a) => el("option", { value: a.key, selected: agent && a.key === agent.key }, a.name)))),
+    q && !alone && el("button", { ariaPressed: String(asking), onclick: () => { asking = !asking; draw(); } }, asking ? "Close" : "New pages"),
+    !alone && crew().length > 1 && el("label", { className: "quiet" }, "Send to ", el("select", { ariaLabel: "Which agent to send to", onchange: (e) => { to = Number(e.target.value); draw(); } }, crew().map((a) => el("option", { value: a.key, selected: agent && a.key === agent.key }, a.name)))),
   ]);
 
-  begin.hidden = !starts;
+  begin.hidden = !starts || alone;
   fill(begin, JSON.stringify([!q, asking, busy, agent && agent.key, project(), state.pages && state.pages.problem]), () => start(!q, agent));
 
-  tabs.hidden = !q || together || q.pages.length < 2;
+  tabs.hidden = !q || alone || together || q.pages.length < 2;
   fill(tabs, JSON.stringify([q && q.pages.map((p) => [p.path, p.name]), current, editing]), () => (q ? q.pages.map((p) => choice(`${p.letter}. ${p.name}`, p.path === current, () => { current = p.path; edit(editing); })) : []));
 
   room.className = together ? "all" : "";
@@ -118,8 +125,8 @@ function draw() {
   for (const p of pages) {
     const box = boxFor(p), mine = q && pickOf(q), isPick = mine === p.path;
     if (box.changed !== p.changed) { box.changed = p.changed; box.fresh = true; again(p.path); clearTimeout(box.old); box.old = setTimeout(() => { box.fresh = false; draw(); }, NEW_FOR); }
-    box.shown.show({ file: p.path, width: wide ? Math.max(COMPUTER, box.place.clientWidth) : PHONE });
-    box.root.className = (wide ? "" : "phone") + (mine && !isPick ? " left" : "");
+    box.shown.show({ file: p.path, width: asWide() ? Math.max(COMPUTER, box.place.clientWidth) : PHONE });
+    box.root.className = (asWide() ? "" : "phone") + (mine && !isPick ? " left" : "");
     box.wrongs.hidden = !box.wrong.length;
     fill(box.wrongs, JSON.stringify([box.wrong, busy, agent && agent.key]), () => [el("b", {}, "Something in this page does not work"), ...box.wrong.map((line) => el("code", {}, line)), agent && el("button", { disabled: busy, onclick: () => mend(p, box) }, `Send this to ${agent.name}`)]);
     box.foot.hidden = editing;
@@ -155,7 +162,7 @@ const order = async (n) => {
   const what = words.trim();
   if (!what) { say("Say what you want to see first."); document.getElementById("ask").focus(); return; }
   const many_ = n > 1 ? `Make ${n} pages that answer this in really different ways, so that I can pick one` : "Make one page for this";
-  const text = `${many_}: ${what}\n\nSave each as one HTML file in ${FOLDER}/<a short name for this>/ in this project, named ${["a", "b", "c", "d"].slice(0, n).map((l) => `${l}-<what it is>.html`).join(", ")}. I see each one beside you as soon as it is saved, in a closed box:\n- It has to really work: buttons, forms and made-up data in the page itself.\n- Everything it uses is in that folder. Nothing from the internet, no frames and no browser storage.\n- It has to fit a phone too.\nThen stop, tell me in one line each how they differ, and wait for my pick. Change nothing else in the project.`;
+  const text = `${many_}: ${what}\n\nSave each as one HTML file in ${FOLDER}/<a short name for this>/ in this project, named ${["a", "b", "c", "d"].slice(0, n).map((l) => `${l}-<what it is>.html`).join(", ")}. I see each one beside you as soon as it is saved, in a closed box:\n- It has to really work: buttons, forms and made-up data in the page itself.\n- Everything it uses is in that folder. Nothing from the internet, no frames and no browser storage.\n- It has to fit a phone too, and measure itself again when its size changes.\nThen stop, tell me in one line each how they differ, and wait for my pick. Change nothing else in the project.`;
   if (await tell(text, (name) => `Sent to ${name}. Each page shows up here once it is saved.`)) { words = ""; asking = false; begin.dataset.key = ""; draw(); }
 };
 

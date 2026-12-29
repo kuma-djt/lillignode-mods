@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const wrong = [];
-const { mods } = read("index.json");
+const { mods: now, later = [] } = read("index.json"), mods = [...now, ...later];
 const folders = readdirSync(new URL("mods", import.meta.url)).sort().join();
 if (mods.map((m) => m.id).sort().join() !== folders) wrong.push("index.json and the mods folder do not name the same mods: " + folders);
 for (const m of mods) {
