@@ -528,10 +528,11 @@ const saveFile = async () => { const is = ready; const went = await download(is.
 
 // ---------- takes: a song file that an agent saved, beside the one on the desk ----------
 const settle = (is) => { keeps({ done: { ...Object.fromEntries(Object.entries(own.done || {}).filter(([p]) => files().some((f) => f.path === p))), [is.path]: is.changed } }); wrongs = wrongs.filter((w) => w !== is); lookedAt = null; draw(); };
-const side = (which) => { take.side = which; back = []; put(take[which]); paint(); };
+const takeUp = (is) => { Object.assign(take, { changed: is.changed, name: is.song.name, theirs: is.song, newer: null }); check(take); };
+const side = (which) => { if (take.newer) takeUp(take.newer); take.side = which; back = []; put(take[which]); paint(); };
 const keepTake = () => {
   const is = take, theirs = is.side === "theirs", name = is.name;
-  take = null; back = []; S = is[is.side]; if (theirs) keeps({ song: S });
+  take = null; back = []; if (theirs) keeps({ song: S });
   settle(is); say(theirs ? `${name} is on the desk now.` : `You kept yours. Theirs is still in ${FOLDER}/${is.path}.`); paint();
 };
 let lookedAt = null;
@@ -548,7 +549,12 @@ async function lookAtTakes() {
   }
   wrongs = read_.filter((r) => r.wrong);
   const good = read_.filter((r) => r.song), is = take && good.find((g) => g.path === take.path);
-  if (take && is) { take.more = good.length - 1; if (is.changed !== take.changed) { take.changed = is.changed; if (take.side === "theirs" && back.length) say(`${FOLDER}/${take.path} was saved again. Press Hear theirs for the new one.`); take.theirs = is.song; take.name = is.song.name; if (take.side === "theirs" && !back.length) put(is.song); check(take); } }
+  if (take && is) {
+    take.more = good.length - 1;
+    // Theirs, changed by hand, stays on the desk. The new one waits to be heard, and comes as a new take if this one is kept.
+    if (is.changed !== take.changed && take.side === "theirs" && back.length) { take.newer = is; say(`${FOLDER}/${take.path} was saved again. Press Hear theirs for the new one.`); }
+    else if (is.changed !== take.changed) { takeUp(is); if (take.side === "theirs") put(is.song); }
+  }
   else if (take && take.side === "yours") take = null;
   if (!take && good.length) { const g = good[0]; take = { path: g.path, changed: g.changed, by: g.by, name: g.song.name, yours: S, theirs: g.song, side: "yours", more: good.length - 1, checked: "" }; back = []; say(""); check(take); }
   loadSounds(); paint();
