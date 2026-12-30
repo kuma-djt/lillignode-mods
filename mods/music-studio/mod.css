@@ -1,0 +1,120 @@
+/* The same in both studios, down to the line that ends it: check.mjs holds them to that. */
+[hidden] { display: none !important; }
+#mod { padding-bottom: var(--s3); }
+p { overflow-wrap: anywhere; }
+button { min-height: 30px; height: auto; transition: background var(--d-quick); }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { color: var(--dim); cursor: default; }
+button[aria-pressed="true"] { background: rgba(var(--rgb), 0.16); }
+button.main:hover:not(:disabled) { background: color-mix(in srgb, var(--copper), white 12%); }
+button.main:disabled { background: var(--faint); color: var(--muted); }
+input:not([type="range"]), textarea, select { min-height: 30px; padding: 5px 10px; border: 0; border-radius: var(--r-sm); background: var(--deep); color: inherit; font: 400 var(--t-md)/20px var(--ui); box-shadow: inset 0 0 0 1px var(--line2); caret-color: var(--copper); }
+::placeholder { color: var(--muted); opacity: 1; }
+.studio { display: flex; flex-direction: column; height: calc(100vh - var(--s2) - var(--s3)); }
+.scroll { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; min-height: 0; margin: 0 calc(-1 * var(--s4)); padding: 4px var(--s4) var(--s3); overflow: auto; }
+.head, .crew, .chips, .row, .do { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.head { justify-content: space-between; }
+.crew button { box-shadow: none; padding: 0 var(--s2); }
+.crew span { font-weight: 400; }
+.new { margin-left: var(--s2); padding: 0 6px; border-radius: 8px; background: var(--copper); color: var(--ground); font-style: normal; }
+.chips button { border-radius: 16px; }
+.chips button[aria-pressed="true"] { background: var(--text); color: var(--ground); }
+.row { flex-wrap: nowrap; align-items: flex-start; }
+.row > textarea, .row > input:not([type="range"]), .row > p { flex: 1; min-width: 0; }
+textarea { resize: none; field-sizing: content; max-height: 110px; }
+.to { display: flex; gap: 6px; }
+#said:empty { display: none; }
+/* What to say to the agents stays in reach below what scrolls. Nothing may stand over the game, so it is beside it. */
+.ask { display: grid; gap: var(--s2); margin: 0 calc(-1 * var(--s4)); padding: 10px var(--s4) 0; box-shadow: 0 -1px 0 var(--line2); }
+.round { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; padding: 0; list-style: none; border-radius: var(--r-md); overflow: hidden; }
+.round li { background: var(--surface-2); }
+.round li > * { display: grid; width: 100%; padding: 5px var(--s3); border-radius: 0; background: none; box-shadow: none; font: 400 var(--t-sm)/18px var(--ui); text-align: left; }
+.round span { color: var(--muted); }
+.round .off { opacity: 0.7; }
+.round .now { background: color-mix(in srgb, var(--teal), transparent 80%); }
+.hunt { display: grid; gap: 10px; padding-bottom: var(--s4); border-bottom: 1px solid var(--line2); }
+.hunt ul { display: grid; }
+.hunt li { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 4px var(--s4); padding: var(--s3) 0; border-top: 1px solid var(--line2); }
+.hunt li > div:first-child { display: grid; gap: 4px; max-width: 75ch; }
+.hunt li.left { opacity: 0.6; }
+.hunt .do { display: grid; align-content: start; }
+@media (max-width: 620px) {
+  .hunt li { grid-template-columns: minmax(0, 1fr); }
+  .row { flex-wrap: wrap; }
+  .row > textarea { flex: 1 1 100%; }
+  /* One line each, moved sideways, so that what is above keeps the room. */
+  .chips, .round { overflow-x: auto; scrollbar-width: none; }
+  .chips { flex-wrap: nowrap; }
+  .chips button { flex: none; }
+  .round { grid-auto-columns: minmax(max-content, 1fr); }
+}
+@media (max-height: 620px) { .studio { height: auto; } .scroll { overflow: visible; } }
+/* The end of what is the same. */
+
+.transport, .take, .gridhead, .padtools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.play { min-width: 76px; min-height: 38px; }
+.pos { min-width: 112px; font-weight: 600; }
+.transport label { display: flex; align-items: center; gap: var(--s2); margin-left: auto; }
+.transport input { width: 66px; }
+.songmap { display: grid; gap: 2px; }
+.songmap .parthead { grid-row: 1; position: relative; min-height: 28px; padding: 0 6px; overflow: hidden; border-radius: 4px; background: var(--surface-2); box-shadow: none; text-align: left; white-space: nowrap; }
+.parthead[aria-current="true"] { background: rgba(var(--rgb), 0.16); }
+.parthead i { position: absolute; inset: auto 0 0; height: 3px; background: var(--copper); transform: scaleX(0); transform-origin: left; }
+.corner { grid-area: 1 / 1; }
+.lane { min-height: 18px; padding: 0 6px; border-radius: 4px; box-shadow: none; line-height: 18px; text-align: left; }
+.clip { min-height: 18px; padding: 0; border-radius: 3px; box-shadow: none; background: var(--faint); }
+.clip[aria-pressed="true"] { background: rgba(var(--rgb), 0.42); }
+.clip:hover { box-shadow: inset 0 0 0 1px var(--muted); }
+.take:empty { display: none; }
+.take { padding: var(--s2) var(--s3); border-radius: var(--r-md); background: color-mix(in srgb, var(--copper), transparent 80%); }
+.take .words { flex: 1 1 220px; }
+/* The desk: wood at both ends, faders in copper. */
+.desk { display: grid; grid-template-columns: repeat(var(--strips), minmax(0, 1fr)); border-inline: 10px solid #6b4630; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--depth-2); }
+.strip { display: grid; justify-items: center; align-content: end; gap: 4px; padding: var(--s2) 4px; border-right: 1px solid var(--deep); transition: opacity var(--d-quick); }
+.strip:last-child { border: 0; }
+.strip.out .slot { opacity: 0.35; }
+.strip canvas { width: 40px; height: 56px; margin-bottom: -4px; object-fit: contain; image-rendering: pixelated; }
+.name { min-height: 24px; padding: 0 var(--s2); box-shadow: none; line-height: 24px; }
+.slot { display: flex; gap: var(--s2); height: 108px; }
+.meter { position: relative; width: 8px; overflow: hidden; border-radius: 2px; background: linear-gradient(0deg, var(--text) 78%, #e8505b 78%); }
+.meter i { position: absolute; inset: 0; background: #2a2b2f; transform-origin: top; }
+.strip input { appearance: none; writing-mode: vertical-lr; direction: rtl; width: 30px; height: 100%; padding: 0; background: none; cursor: grab; }
+.strip input::-webkit-slider-runnable-track { width: 4px; margin: auto; border-radius: 2px; background: var(--deep); box-shadow: 0 0 0 1px var(--line2); }
+.strip input::-webkit-slider-thumb { appearance: none; width: 28px; height: 15px; margin-block-start: -12px; border-radius: 3px; background: linear-gradient(0deg, #8a5226 0 42%, #f4dcc2 42% 56%, #d08a4c 56%); box-shadow: 0 2px 5px var(--deep); }
+.strip input::-moz-range-track { width: 4px; background: var(--deep); }
+.strip input::-moz-range-thumb { width: 28px; height: 15px; border: 0; border-radius: 3px; background: var(--copper); }
+.ms { display: flex; gap: 3px; }
+.ms button { min-height: 26px; padding: 0 6px; font-weight: 400; }
+.whole { padding-bottom: 42px; }
+.whole .slot { width: 26px; height: 52px; justify-content: center; }
+.whole .meter { width: 18px; }
+.under { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--s4); }
+.gridbox, .padbox { display: grid; align-content: start; gap: 6px; }
+.gridhead { min-height: 30px; }
+.gridhead h2 { margin-right: auto; }
+.padbox h2 { line-height: 30px; }
+.padbox h2 .quiet { font-weight: 400; }
+.grid { display: grid; grid-template-columns: 76px repeat(16, minmax(0, 1fr)); align-items: center; gap: 3px; }
+.grid span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.grid button { min-height: 0; height: 20px; padding: 0; border-radius: 3px; background: var(--faint); box-shadow: none; }
+.grid .beat { background: rgba(var(--rgb), 0.12); }
+.grid button[aria-pressed="true"] { background: var(--text); }
+.grid .here { box-shadow: 0 0 0 2px var(--copper); }
+.records input[type="range"] { accent-color: var(--copper); }
+.records { display: grid; gap: var(--s2); }
+.records select { min-width: 0; flex: 1; }
+.pads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.pad { min-height: 42px; padding: 4px 6px; overflow: hidden; background: var(--surface-2); font-weight: 400; line-height: 15px; text-align: left; text-overflow: ellipsis; touch-action: manipulation; }
+.pad kbd { display: block; color: var(--muted); font: 600 var(--t-sm)/15px var(--ui); }
+.padtools select { max-width: 180px; }
+@media (max-width: 760px) {
+  .under { grid-template-columns: minmax(0, 1fr); }
+  .desk { grid-template-columns: repeat(4, minmax(0, 1fr)); border-inline-width: 6px; }
+  .strip { border-bottom: 1px solid var(--deep); }
+}
+@media (pointer: coarse) {
+  button, .name { min-height: 40px; }
+  .grid button { height: 30px; }
+  .clip, .lane { min-height: 30px; }
+  input:not([type="range"]), textarea, select { font-size: 16px; }
+}

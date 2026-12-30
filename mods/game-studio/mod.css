@@ -1,0 +1,67 @@
+/* The same in both studios, down to the line that ends it: check.mjs holds them to that. */
+[hidden] { display: none !important; }
+#mod { padding-bottom: var(--s3); }
+p { overflow-wrap: anywhere; }
+button { min-height: 30px; height: auto; transition: background var(--d-quick); }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { color: var(--dim); cursor: default; }
+button[aria-pressed="true"] { background: rgba(var(--rgb), 0.16); }
+button.main:hover:not(:disabled) { background: color-mix(in srgb, var(--copper), white 12%); }
+button.main:disabled { background: var(--faint); color: var(--muted); }
+input:not([type="range"]), textarea, select { min-height: 30px; padding: 5px 10px; border: 0; border-radius: var(--r-sm); background: var(--deep); color: inherit; font: 400 var(--t-md)/20px var(--ui); box-shadow: inset 0 0 0 1px var(--line2); caret-color: var(--copper); }
+::placeholder { color: var(--muted); opacity: 1; }
+.studio { display: flex; flex-direction: column; height: calc(100vh - var(--s2) - var(--s3)); }
+.scroll { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; min-height: 0; margin: 0 calc(-1 * var(--s4)); padding: 4px var(--s4) var(--s3); overflow: auto; }
+.head, .crew, .chips, .row, .do { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.head { justify-content: space-between; }
+.crew button { box-shadow: none; padding: 0 var(--s2); }
+.crew span { font-weight: 400; }
+.new { margin-left: var(--s2); padding: 0 6px; border-radius: 8px; background: var(--copper); color: var(--ground); font-style: normal; }
+.chips button { border-radius: 16px; }
+.chips button[aria-pressed="true"] { background: var(--text); color: var(--ground); }
+.row { flex-wrap: nowrap; align-items: flex-start; }
+.row > textarea, .row > input:not([type="range"]), .row > p { flex: 1; min-width: 0; }
+textarea { resize: none; field-sizing: content; max-height: 110px; }
+.to { display: flex; gap: 6px; }
+#said:empty { display: none; }
+/* What to say to the agents stays in reach below what scrolls. Nothing may stand over the game, so it is beside it. */
+.ask { display: grid; gap: var(--s2); margin: 0 calc(-1 * var(--s4)); padding: 10px var(--s4) 0; box-shadow: 0 -1px 0 var(--line2); }
+.round { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; padding: 0; list-style: none; border-radius: var(--r-md); overflow: hidden; }
+.round li { background: var(--surface-2); }
+.round li > * { display: grid; width: 100%; padding: 5px var(--s3); border-radius: 0; background: none; box-shadow: none; font: 400 var(--t-sm)/18px var(--ui); text-align: left; }
+.round span { color: var(--muted); }
+.round .off { opacity: 0.7; }
+.round .now { background: color-mix(in srgb, var(--teal), transparent 80%); }
+.hunt { display: grid; gap: 10px; padding-bottom: var(--s4); border-bottom: 1px solid var(--line2); }
+.hunt ul { display: grid; }
+.hunt li { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 4px var(--s4); padding: var(--s3) 0; border-top: 1px solid var(--line2); }
+.hunt li > div:first-child { display: grid; gap: 4px; max-width: 75ch; }
+.hunt li.left { opacity: 0.6; }
+.hunt .do { display: grid; align-content: start; }
+@media (max-width: 620px) {
+  .hunt li { grid-template-columns: minmax(0, 1fr); }
+  .row { flex-wrap: wrap; }
+  .row > textarea { flex: 1 1 100%; }
+  /* One line each, moved sideways, so that what is above keeps the room. */
+  .chips, .round { overflow-x: auto; scrollbar-width: none; }
+  .chips { flex-wrap: nowrap; }
+  .chips button { flex: none; }
+  .round { grid-auto-columns: minmax(max-content, 1fr); }
+}
+@media (max-height: 620px) { .studio { height: auto; } .scroll { overflow: visible; } }
+/* The end of what is the same. */
+
+.builds, .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.builds > span { margin-left: var(--s2); }
+.keys { margin-left: auto; }
+/* As large as it can be with what to say to the agents still in view. */
+.middle { display: grid; justify-items: center; }
+.screen { width: min(100%, max(320px, (100vh - 350px) * var(--shape))); aspect-ratio: var(--shape); border-radius: var(--r-md); background: #000; }
+.empty:empty, .wrong:empty, .pinned:empty { display: none; }
+.empty { display: grid; align-content: center; justify-items: center; gap: var(--s2); width: 100%; min-height: max(180px, calc(100vh - 400px)); padding: var(--s5); border-radius: var(--r-md); background: var(--deep); text-align: center; }
+.wrong { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s3); border-radius: var(--r-md); background: var(--surface-2); }
+.wrong div { flex: 1; min-width: 0; }
+.pinned { display: flex; align-items: center; gap: 10px; }
+.pinned img { height: 54px; border-radius: 4px; }
+.pinned p { flex: 1; min-width: 0; }
+@media (pointer: coarse) { button { min-height: 40px; } input, textarea, select { font-size: 16px; } }

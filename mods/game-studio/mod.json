@@ -1,0 +1,10 @@
+{
+  "name": "Game studio",
+  "about": "Play the game your agents build, in the middle, and send them notes on what should change.",
+  "version": "0.1.0",
+  "by": "Lillignode",
+  "reads": ["agents"],
+  "shows": "game",
+  "asks": ["send", "keep", "helper", "bring"],
+  "layout": { "row": ["agent", "pane"], "shares": [0.28, 0.72] }
+}
