@@ -20,6 +20,15 @@ for (const file of Object.keys(ENDS)) {
   const [game, music] = ["game-studio", "music-studio"].map((id) => readFileSync(new URL(`mods/${id}/${file}`, import.meta.url), "utf8").split(ENDS[file]));
   if (game.length !== 2 || music.length !== 2 || game[0] !== music[0]) wrong.push(`${file}: the part that game-studio and music-studio share is not the same in both`);
 }
+// What Agent count says of one agent and of two.
+for (const [states, want] of [[["need"], "1 agent|1 needs you"], [["need", "need", "done"], "3 agents|2 need you|1 done"]]) {
+  let tell, said = [];
+  const el = (tag, more, inside) => (typeof inside === "string" && said.push(inside), tag);
+  const page = { getElementById: () => ({ replaceChildren() {} }) };
+  new Function("lillignode", "document", readFileSync(new URL("mods/agent-count/mod.js", import.meta.url), "utf8"))({ on: (f) => (tell = f), el }, page);
+  tell({ agents: states.map((state) => ({ state })) });
+  if (said.join("|") !== want) wrong.push(`agent-count: it says "${said.join("|")}", not "${want}"`);
+}
 // What a merge left undone.
 for (const file of ["README.md", "check.mjs", ...mods.flatMap((m) => m.files.map((f) => `mods/${m.id}/${f}`))]) {
   if (/^(<{7}|>{7}) /m.test(readFileSync(new URL(file, import.meta.url), "utf8"))) wrong.push(`${file}: it holds both sides of a merge`);
