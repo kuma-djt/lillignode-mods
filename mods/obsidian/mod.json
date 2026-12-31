@@ -1,0 +1,8 @@
+{
+  "name": "Obsidian",
+  "about": "Your project's notes, a press away from your own Obsidian. A card that names a note opens it.",
+  "version": "0.1.0",
+  "by": "Lillignode",
+  "reads": ["agents", "cards", "documents"],
+  "asks": ["obsidian", "open", "draft"]
+}

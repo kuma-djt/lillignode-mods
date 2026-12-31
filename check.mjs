@@ -13,6 +13,11 @@ for (const m of mods) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(m.id) || m.id.length > 40) wrong.push(`${m.id}: a name is small letters, digits and single hyphens, 40 at most`);
   for (const file of m.files) if (!["mod.json", "mod.js", "mod.css", "guide.md"].includes(file)) wrong.push(`${m.id}: ${file} is not a file a mod can have`);
 }
+// A mod's code runs as a page's script, where these names are the browser's own: declared again, the mod draws nothing.
+for (const m of mods.filter((m) => m.files.includes("mod.js"))) {
+  const names = [...readFileSync(new URL(`mods/${m.id}/mod.js`, import.meta.url), "utf8").matchAll(/^(?:const|let|class)\b.*?\b(top|window|document|location)\b\s*[=,{}]/gm)].map((x) => x[1]);
+  if (names.length) wrong.push(`${m.id}: mod.js declares ${names}, which the browser already has`);
+}
 // The two studios have one hunter and one way of asking agents, and a mod cannot share a file with another. So it is
 // written in both, and has to be the same.
 const ENDS = { "mod.js": "// ========== the end of what is the same ==========", "mod.css": "/* The end of what is the same. */" };

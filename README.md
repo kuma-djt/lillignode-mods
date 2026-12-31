@@ -13,7 +13,7 @@ A mod changes the page of [Lillignode](https://github.com/kuma-djt/lillignode): 
 | `blueprint` | A look and a layout with no code: only values to change |
 | `agent-count` | How many of your agents are working, done or need you. A small one to learn from |
 
-`preview`, `music-studio` and `game-studio` are here too, for the version after 0.6. Preview shows the pages your agent makes, live beside it, to try, pick from and change. The studios have a song or a game in the middle that your agents work on with you. They cannot be got on the page until then.
+`preview`, `obsidian`, `music-studio` and `game-studio` are here too, for the version after 0.6. Preview shows the pages your agent makes, live beside it, to try, pick from and change. Obsidian opens a project's notes in your own Obsidian. The studios have a song or a game in the middle that your agents work on with you. They cannot be got on the page until then.
 
 ## Get one
 
