@@ -12,6 +12,7 @@
   "later": [
     { "id": "game-studio", "name": "Game studio", "about": "Play the game your agents build, in the middle, and send them notes on what should change.", "version": "0.1.0", "files": ["mod.json", "mod.js", "mod.css", "guide.md"] },
     { "id": "music-studio", "name": "Music studio", "about": "Beats, samples and a mixing desk in the middle, with your agents writing takes beside it.", "version": "0.1.0", "files": ["mod.json", "mod.js", "mod.css", "guide.md"] },
+    { "id": "obsidian", "name": "Obsidian", "about": "Your project's notes, a press away from your own Obsidian. A card that names a note opens it.", "version": "0.1.0", "files": ["mod.json", "mod.js", "mod.css", "guide.md"] },
     { "id": "preview", "name": "Preview", "about": "The pages your agent makes, live beside it. Try them, pick one, or press any part to change it.", "version": "0.1.0", "files": ["mod.json", "mod.js", "mod.css", "guide.md"] }
   ]
 }
